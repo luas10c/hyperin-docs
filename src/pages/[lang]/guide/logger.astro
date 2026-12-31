@@ -1,0 +1,61 @@
+---
+import DocsLayout from '#/layouts/docs.astro'
+import CodeBlock from '#/components/code-block.astro'
+import { loggerCopy } from '#/data/doc-i18n/logger'
+import { getLocaleFromPath } from '#/utils/i18n'
+export { localeStaticPaths as getStaticPaths } from '#/utils/i18n'
+
+const lang = getLocaleFromPath(Astro.url.pathname)
+const c = loggerCopy[lang]
+---
+
+<DocsLayout title={c.title} description={c.description}>
+  <h1>{c.h1}</h1>
+  <p set:html={c.intro} />
+
+  <CodeBlock code={`import { hyperin } from 'hyperin'
+import { createLogger } from 'hyperin/logger'
+
+const app = hyperin()
+
+const logger = createLogger({
+  kind: 'audit',
+  level: 'info',
+  transports: [
+    async ({ event }) => {
+      console.log(event)
+    }
+  ]
+})
+
+app.get('/', async () => {
+  logger.trace('Get all the data.', {})
+  return { message: 'Hello, World!' }
+})
+
+app.listen(7000, '0.0.0.0')`} />
+
+  <h2>{c.optH2}</h2>
+  <table>
+    <thead><tr><th>{c.thOption}</th><th>{c.thDesc}</th></tr></thead>
+    <tbody>
+      {c.rows.map(([a, d]) => (<tr><td set:html={a} /><td set:html={d} /></tr>))}
+    </tbody>
+  </table>
+
+  <h2>{c.asyncH2}</h2>
+  <p set:html={c.asyncP} />
+  <CodeBlock code={`const logger = createLogger({
+  kind: 'http',
+  level: 'info',
+  transports: [
+    async ({ event }) => {
+      await fetch('https://logs.example.com/ingest', {
+        method: 'POST',
+        body: JSON.stringify(event)
+      })
+    }
+  ]
+})`} />
+  <p set:html={c.aliasP} />
+</DocsLayout>

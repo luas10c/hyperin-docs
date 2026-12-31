@@ -1,0 +1,313 @@
+---
+/**
+ * CommandPalette sobre o Dialog animado (portal em <body>) e Scrollable:
+ * abre ao clicar no trigger ou com Cmd/Ctrl+K (ou "/"), filtra itens por
+ * título, descrição e grupo, e suporta navegação por teclado (↑/↓/Enter/Esc).
+ */
+import Dialog from '#/components/dialog.astro'
+import Scrollable from '#/components/scrollable.astro'
+import ArrowUpIcon from '#/assets/arrow-up.svg'
+import ArrowDownIcon from '#/assets/arrow-down.svg'
+import ArrowElbowDownLeftIcon from '#/assets/arrow-elbow-down-left.svg'
+import { cn } from '#/utils/cn'
+import { getLocaleFromPath, t } from '#/utils/i18n'
+
+export interface CommandItem {
+  title: string
+  description: string
+  href: string
+  group?: string
+}
+
+const {
+  items,
+  placeholder,
+  ariaLabel,
+  emptyLabel,
+  triggerClass,
+  shortcut = '⌘K'
+} = Astro.props as {
+  items: readonly CommandItem[]
+  placeholder: string
+  ariaLabel: string
+  emptyLabel: string
+  triggerClass?: string
+  shortcut?: string
+}
+
+const uid = Math.random().toString(36).slice(2, 10)
+const serializedItems = JSON.stringify(items)
+const lang = getLocaleFromPath(Astro.url.pathname)
+const navigateLabel = t('search.navigate', lang)
+const selectLabel = t('search.select', lang)
+const closeLabel = t('search.close', lang)
+---
+
+<div
+  id={`command-${uid}`}
+  data-command-root
+  data-command-items={serializedItems}
+  data-command-empty={emptyLabel}>
+  <Dialog
+    asChild
+    showCloseButton={false}
+    ariaLabel={ariaLabel}
+    class="max-w-xl overflow-hidden p-0">
+    <button
+      slot="trigger"
+      type="button"
+      data-command-trigger
+      aria-label={ariaLabel}
+      class={cn(
+        'flex w-full items-center gap-2 rounded-full border border-border-2 bg-stack-chip-bg px-3.5 py-1.5 text-left text-[13px] text-muted-5 transition hover:border-accent hover:text-page-fg focus-visible:border-accent focus-visible:outline-none',
+        triggerClass
+      )}>
+      <svg
+        class="size-3.5 shrink-0 opacity-75"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true">
+        <circle cx="11" cy="11" r="8" />
+        <path d="m21 21-4.3-4.3" />
+      </svg>
+      <span class="min-w-0 flex-1 truncate">{placeholder}</span>
+      <kbd class="hidden shrink-0 rounded border border-border-2 px-1.5 py-0.5 font-mono text-[10px] leading-none text-muted-5 sm:inline">
+        {shortcut}
+      </kbd>
+    </button>
+
+    <div data-command-panel data-command-root-id={uid} class="flex flex-col">
+      <div class="flex items-center gap-3 border-b border-border-3 px-4 py-3">
+        <svg
+          class="size-4 shrink-0 text-muted-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true">
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" />
+        </svg>
+        <input
+          type="search"
+          data-command-input
+          placeholder={placeholder}
+          aria-label={ariaLabel}
+          autocomplete="off"
+          spellcheck="false"
+          class="w-full bg-transparent text-sm text-page-fg placeholder:text-muted-5 focus:outline-none"
+        />
+        <button
+          type="button"
+          data-dialog-close
+          class="shrink-0 rounded border border-border-2 px-1.5 py-0.5 font-mono text-[10px] text-muted-5 transition hover:text-page-fg">
+          Esc
+        </button>
+      </div>
+
+      <Scrollable class="h-auto max-h-95">
+        <div
+          role="listbox"
+          aria-label={ariaLabel}
+          data-command-list
+          class="p-2"
+        />
+      </Scrollable>
+
+      <div class="flex flex-wrap items-center gap-4 border-t border-border-3 bg-stack-chip-bg px-4 py-2 text-[11px] text-muted-4">
+        <span class="inline-flex items-center gap-1.5">
+          <kbd class="inline-flex size-5 items-center justify-center rounded border border-border-2 bg-page-bg">
+            <ArrowUpIcon class="size-3" />
+          </kbd>
+          <kbd class="inline-flex size-5 items-center justify-center rounded border border-border-2 bg-page-bg">
+            <ArrowDownIcon class="size-3" />
+          </kbd>
+          <span>{navigateLabel}</span>
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <kbd class="inline-flex size-5 items-center justify-center rounded border border-border-2 bg-page-bg">
+            <ArrowElbowDownLeftIcon class="size-3" />
+          </kbd>
+          <span>{selectLabel}</span>
+        </span>
+        <span class="ml-auto inline-flex items-center gap-1.5">
+          <kbd class="inline-flex h-5 items-center justify-center rounded border border-border-2 bg-page-bg px-1.5 font-mono text-[10px]">
+            Esc
+          </kbd>
+          <span>{closeLabel}</span>
+        </span>
+      </div>
+    </div>
+  </Dialog>
+</div>
+
+<script>
+  interface CommandItem {
+    title: string
+    description: string
+    href: string
+    group?: string
+  }
+
+  const escapeHtml = (value: string) =>
+    value
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;')
+      .replaceAll('"', '&quot;')
+
+  for (const root of document.querySelectorAll('[data-command-root]')) {
+    if (!(root instanceof HTMLElement)) continue
+    if (root.dataset.commandReady === 'true') continue
+
+    const uid = root.id.replace('command-', '')
+    const trigger = root.querySelector('[data-command-trigger]')
+    const panel = document.querySelector(
+      `[data-command-panel][data-command-root-id="${uid}"]`
+    )
+    const input = panel?.querySelector('[data-command-input]')
+    const list = panel?.querySelector('[data-command-list]')
+
+    if (
+      !(trigger instanceof HTMLElement) ||
+      !(panel instanceof HTMLElement) ||
+      !(input instanceof HTMLInputElement) ||
+      !(list instanceof HTMLElement)
+    ) {
+      continue
+    }
+
+    let items: CommandItem[] = []
+    try {
+      items = JSON.parse(root.dataset.commandItems ?? '[]') as CommandItem[]
+    } catch {
+      items = []
+    }
+    const emptyLabel = root.dataset.commandEmpty ?? 'Nothing found.'
+
+    let filtered: CommandItem[] = items
+    let activeIndex = 0
+
+    const syncActive = () => {
+      const options = Array.from(list.querySelectorAll<HTMLAnchorElement>('[data-command-option]'))
+      for (let i = 0; i < options.length; i++) {
+        const active = i === activeIndex
+        options[i].setAttribute('aria-selected', String(active))
+        options[i].classList.toggle('bg-accent-soft', active)
+        options[i].classList.toggle('text-page-fg', active)
+        if (active) {
+          options[i].scrollIntoView({ block: 'nearest' })
+        }
+      }
+    }
+
+    const render = () => {
+      const query = input.value.trim().toLowerCase()
+      filtered = query
+        ? items.filter((item) =>
+            `${item.title} ${item.description} ${item.group ?? ''}`
+              .toLowerCase()
+              .includes(query)
+          )
+        : items
+
+      activeIndex = 0
+
+      if (!filtered.length) {
+        list.innerHTML = `<p class="px-3 py-8 text-center text-[13px] text-muted-4">${escapeHtml(emptyLabel)}</p>`
+        return
+      }
+
+      const groups = new Map<string, Array<{ item: CommandItem, index: number }>>()
+      filtered.forEach((item, index) => {
+        const key = item.group ?? ''
+        const bucket = groups.get(key) ?? []
+        bucket.push({ item, index })
+        groups.set(key, bucket)
+      })
+
+      let html = ''
+      for (const [group, entries] of groups) {
+        if (group) {
+          html += `<p class="px-3 pt-2.5 pb-1 font-mono text-[10px] tracking-[0.12em] text-muted-6 uppercase">${escapeHtml(group)}</p>`
+        }
+        for (const { item, index } of entries) {
+          html += `<a href="${escapeHtml(item.href)}" role="option" data-command-option data-index="${index}" aria-selected="${index === 0}" class="block rounded-lg px-3 py-2.5 transition hover:bg-stack-chip-bg-hover"><span class="block text-[13px] font-medium text-page-fg">${escapeHtml(item.title)}</span><span class="mt-0.5 block truncate text-xs text-muted-4">${escapeHtml(item.description)}</span></a>`
+        }
+      }
+
+      list.innerHTML = html
+      syncActive()
+    }
+
+    const openPalette = () => {
+      if (trigger.getAttribute('aria-expanded') !== 'true') {
+        trigger.click()
+      }
+      input.value = ''
+      render()
+      requestAnimationFrame(() => input.focus())
+    }
+
+    trigger.addEventListener('click', () => {
+      input.value = ''
+      render()
+      requestAnimationFrame(() => input.focus())
+    })
+
+    input.addEventListener('input', render)
+
+    input.addEventListener('keydown', (event) => {
+      if (!filtered.length) return
+
+      if (event.key === 'ArrowDown') {
+        event.preventDefault()
+        activeIndex = (activeIndex + 1) % filtered.length
+        syncActive()
+      } else if (event.key === 'ArrowUp') {
+        event.preventDefault()
+        activeIndex = (activeIndex - 1 + filtered.length) % filtered.length
+        syncActive()
+      } else if (event.key === 'Enter') {
+        const target = filtered[activeIndex]
+        if (!target) return
+        event.preventDefault()
+        window.location.href = target.href
+      }
+    })
+
+    list.addEventListener('mousemove', (event) => {
+      const option = (event.target as HTMLElement).closest('[data-command-option]')
+      if (!(option instanceof HTMLElement)) return
+      const nextIndex = Number(option.dataset.index)
+      if (!Number.isNaN(nextIndex) && nextIndex !== activeIndex) {
+        activeIndex = nextIndex
+        syncActive()
+      }
+    })
+
+    document.addEventListener('keydown', (event) => {
+      const isK = event.key.toLowerCase() === 'k' && (event.metaKey || event.ctrlKey)
+      const isSlash =
+        event.key === '/' &&
+        !(event.target instanceof HTMLInputElement) &&
+        !(event.target instanceof HTMLTextAreaElement) &&
+        !(event.target instanceof HTMLSelectElement) &&
+        !(event.target instanceof HTMLElement && event.target.isContentEditable)
+
+      if (isK || isSlash) {
+        event.preventDefault()
+        openPalette()
+      }
+    })
+
+    render()
+    root.dataset.commandReady = 'true'
+  }
+</script>

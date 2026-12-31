@@ -1,0 +1,100 @@
+---
+import DocsLayout from '#/layouts/docs.astro'
+import CodeBlock from '#/components/code-block.astro'
+import { builtInMiddlewareCopy } from '#/data/doc-i18n/built-in-middleware'
+import { getLocaleFromPath } from '#/utils/i18n'
+export { localeStaticPaths as getStaticPaths } from '#/utils/i18n'
+
+const lang = getLocaleFromPath(Astro.url.pathname)
+const c = builtInMiddlewareCopy[lang]
+---
+
+<DocsLayout title={c.title} description={c.description}>
+  <h1>{c.h1}</h1>
+  <p set:html={c.intro} />
+  <CodeBlock code={`import { hyperin } from 'hyperin'
+import {
+  json, cors, security, compress, cookies, serveStatic
+} from 'hyperin/middleware'
+
+const app = hyperin()
+app.use(security())
+app.use(cors({ origin: 'https://app.example.com', credentials: true }))
+app.use(compress())
+app.use(json({ limit: '1mb' }))
+app.use(cookies({ secret: process.env.COOKIE_SECRET }))
+app.use('/assets', serveStatic('public', { maxAge: 3600 }))`} />
+
+  <h2><code>json(options?)</code> &amp; <code>urlencoded(options?)</code></h2>
+  <table>
+    <thead><tr><th>{c.thOption}</th><th>{c.thDefault}</th><th>{c.thDesc}</th></tr></thead>
+    <tbody>
+      {c.jsonRows.map(([a, b, d]) => (<tr><td set:html={a} /><td set:html={b} /><td set:html={d} /></tr>))}
+    </tbody>
+  </table>
+  <p set:html={c.jsonNote} />
+
+  <h2><code>cors(options?)</code></h2>
+  <table>
+    <thead><tr><th>{c.thOption}</th><th>{c.thDefault}</th><th>{c.thDesc}</th></tr></thead>
+    <tbody>
+      {c.corsRows.map(([a, b, d]) => (<tr><td set:html={a} /><td set:html={b} /><td set:html={d} /></tr>))}
+    </tbody>
+  </table>
+
+  <h2><code>security(options?)</code></h2>
+  <p set:html={c.securityP} />
+
+  <h2><code>compress(options?)</code></h2>
+  <table>
+    <thead><tr><th>{c.thOption}</th><th>{c.thDefault}</th><th>{c.thDesc}</th></tr></thead>
+    <tbody>
+      {c.compressRows.map(([a, b, d]) => (<tr><td set:html={a} /><td set:html={b} /><td set:html={d} /></tr>))}
+    </tbody>
+  </table>
+
+  <h2><code>cookies(options?)</code></h2>
+  <p set:html={c.cookiesP} />
+
+  <h2><code>multipart(options?)</code></h2>
+  <p set:html={c.multipartP1} />
+  <CodeBlock code={`import { multipart } from 'hyperin/middleware'
+
+app.use(multipart({
+  fields: {
+    avatar: { kind: 'single', mimeTypes: ['image/png', 'image/jpeg'], maxFileSize: 2_000_000 },
+    gallery: { kind: 'array', maxFiles: 4, required: false }
+  }
+}))
+
+app.post('/upload', ({ request }) => {
+  return { ok: true }
+})`} />
+  <p set:html={c.multipartP2} />
+
+  <h2><code>serveStatic(directory, options?)</code></h2>
+  <table>
+    <thead><tr><th>{c.thOption}</th><th>{c.thDefault}</th><th>{c.thDesc}</th></tr></thead>
+    <tbody>
+      {c.staticRows.map(([a, b, d]) => (<tr><td set:html={a} /><td set:html={b} /><td set:html={d} /></tr>))}
+    </tbody>
+  </table>
+  <p set:html={c.staticP} />
+
+  <h2 set:html={c.throttlerH2} />
+  <table>
+    <thead><tr><th>{c.thOption}</th><th>{c.thDefault}</th><th>{c.thDesc}</th></tr></thead>
+    <tbody>
+      {c.throttlerRows.map(([a, b, d]) => (<tr><td set:html={a} /><td set:html={b} /><td set:html={d} /></tr>))}
+    </tbody>
+  </table>
+
+  <h2><code>timeout(options?)</code></h2>
+  <table>
+    <thead><tr><th>{c.thOption}</th><th>{c.thDefault}</th><th>{c.thDesc}</th></tr></thead>
+    <tbody>
+      {c.timeoutRows.map(([a, b, d]) => (<tr><td set:html={a} /><td set:html={b} /><td set:html={d} /></tr>))}
+    </tbody>
+  </table>
+  <p set:html={c.timeoutP} />
+</DocsLayout>

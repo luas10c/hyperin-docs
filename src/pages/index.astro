@@ -1,0 +1,35 @@
+---
+import { locales } from '#/utils/i18n'
+
+const codes = locales.map(({ code }) => code)
+const defaultLocale = 'pt'
+---
+
+<!doctype html>
+<html lang={defaultLocale}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="refresh" content={`0;url=/${defaultLocale}`} />
+    <title>Hyperin</title>
+    <script is:inline define:vars={{ codes, defaultLocale }}>
+      (function () {
+        var next = defaultLocale
+        try {
+          var stored = localStorage.getItem('locale-preference')
+          if (stored && codes.indexOf(stored) !== -1) {
+            next = stored
+          } else {
+            var browser = (navigator.language || '').split('-')[0]
+            if (codes.indexOf(browser) !== -1) next = browser
+          }
+        } catch (e) {}
+        window.location.replace('/' + next + window.location.search + window.location.hash)
+      })()
+    </script>
+  </head>
+  <body>
+    <noscript>
+      <a href={`/${defaultLocale}`}>Hyperin</a>
+    </noscript>
+  </body>
+</html>

@@ -1,0 +1,126 @@
+{
+  "meta": {
+    "title": "Hyperin — 适用于 Node.js 的高速微框架",
+    "description": "快速、极简的 Node.js Web 微框架，内置 radix-tree 路由、端到端 TypeScript、Standard Schema 验证、OpenAPI + Scalar 和 WebSockets。",
+    "ogImageAlt": "Hyperin — 适用于 Node.js 的高速微框架"
+  },
+  "aria": {
+    "home": "Hyperin — 首页",
+    "mainNav": "主导航",
+    "docsNav": "文档",
+    "pagination": "上一篇与下一篇"
+  },
+  "nav": {
+    "guide": "指南",
+    "reference": "API 参考",
+    "start": "开始使用"
+  },
+  "hero": {
+    "titleLine1": "Node.js 上",
+    "titlePrefix": "最",
+    "titleHighlight": "快",
+    "titleLine3": "的微框架。",
+    "subtitle": "熟悉的 Express 体验、极简内核与性能至上 —— 从 radix-tree 路由到处理器 fast-path。",
+    "ctaDocs": "阅读文档",
+    "ctaGithub": "在 GitHub 上查看 ↗"
+  },
+  "sections": {
+    "featuresTitle": "应有尽有，几乎没有多余的东西。",
+    "docsTitle": "文档",
+    "docsStart": "从指南开始 →"
+  },
+  "features": {
+    "radix": {
+      "title": "radix-tree 路由",
+      "text": "带有单处理器 fast-path 的 radix 树：每次请求的分发开销最小，没有多余层。"
+    },
+    "typescript": {
+      "title": "真正的 TypeScript",
+      "text": "路由参数、query、body 和文件均通过类型推断 —— 链式处理器在每一步细化请求类型。"
+    },
+    "validation": {
+      "title": "Standard Schema 验证",
+      "text": "Zod、Valibot、Yup、ArkType、Joi、Effect Schema… 任何 Standard Schema 库均可直接在路由选项中使用。"
+    },
+    "middleware": {
+      "title": "内置中间件",
+      "text": "JSON、urlencoded、CORS、安全（CSP/HSTS）、压缩、签名 Cookie、multipart、静态文件、限流与超时。"
+    },
+    "openapi": {
+      "title": "OpenAPI + Scalar",
+      "text": "从路由自动生成 OpenAPI 文档，只需一次导入即可在 /docs 暴露交互式 Scalar UI。"
+    },
+    "websockets": {
+      "title": "WebSockets、日志与优雅关闭",
+      "text": "支持广播的 WebSocket 中心、带异步传输的结构化日志记录器以及 SIGTERM/SIGINT 优雅关闭。"
+    }
+  },
+  "search": {
+    "placeholder": "搜索文档…  ( / )",
+    "aria": "搜索文档",
+    "empty": "未找到结果。",
+    "navigate": "导航",
+    "select": "打开",
+    "close": "关闭"
+  },
+  "groups": {
+    "guide": "指南",
+    "resources": "内置资源",
+    "production": "生产与参考"
+  },
+  "docs": {
+    "comecando": "快速开始",
+    "rotas": "路由与路由匹配",
+    "middleware": "中间件",
+    "requestResponse": "Request 与 Response",
+    "validacao": "验证",
+    "middlewares": "内置中间件",
+    "openapi": "OpenAPI 与 Scalar",
+    "websockets": "WebSockets",
+    "logger": "日志记录器",
+    "producao": "生产环境",
+    "api": "API 参考"
+  },
+  "docDescriptions": {
+    "comecando": "安装、Hello World 和你的第一个服务器",
+    "rotas": "radix-tree、参数、route()、mount() 和 HTTP 方法",
+    "middleware": "管道、next()、路径作用域和错误处理",
+    "requestResponse": "params、query、body、cookies、json()、status() 等",
+    "validacao": "路由模式与 Standard Schema（Zod、Valibot、Yup…）",
+    "middlewares": "JSON、CORS、安全、压缩、multipart、静态文件、限流与超时",
+    "openapi": "从路由生成的 OpenAPI 文档和 /docs 的 Scalar UI",
+    "websockets": "ws() 路由、broadcast() 和定向发送",
+    "logger": "结构化日志、级别、元数据和异步传输",
+    "producao": "trust proxy、优雅关闭和最佳实践",
+    "api": "app、request、response 的所有方法和包子路径"
+  },
+  "footer": {
+    "madeFor": "专为 Node.js 打造",
+    "support": "支持项目"
+  },
+  "support": {
+    "title": "支持 Hyperin",
+    "description": "Hyperin 由一名开发者利用业余时间独立维护。如果它对你有帮助，欢迎请他喝杯咖啡，支持项目和文档持续更新。",
+    "cta": "Buy Me a Coffee"
+  },
+  "theme": {
+    "light": "浅色主题",
+    "dark": "深色主题",
+    "system": "跟随系统"
+  },
+  "code": {
+    "copy": "复制",
+    "copied": "已复制！"
+  },
+  "notFound": {
+    "metaTitle": "404 — 页面未找到",
+    "title": "该路由不存在。",
+    "description": "就像一个标准的 Hyperin 404 响应 —— 不过你可以在这里返回文档。",
+    "home": "首页",
+    "guide": "前往指南"
+  },
+  "pagination": {
+    "prev": "← 上一步",
+    "next": "下一步 →"
+  }
+}

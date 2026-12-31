@@ -1,0 +1,138 @@
+---
+import MainLayout from '#/layouts/main.astro'
+import Logo from '#/components/logo.astro'
+import Button from '#/components/button.astro'
+import CodeBlock from '#/components/code-block.astro'
+import LanguageSelector from '#/components/language-selector.astro'
+import ThemeSwitcher from '#/components/theme-switcher.astro'
+import SupportSection from '#/components/support-section.astro'
+import Footer from '#/components/footer.astro'
+import { allDocs } from '#/data/docs'
+import { site } from '#/data/site'
+import { getLocaleFromPath, localePath, t } from '#/utils/i18n'
+export { localeStaticPaths as getStaticPaths } from '#/utils/i18n'
+
+const lang = getLocaleFromPath(Astro.url.pathname)
+
+const docI18nKeys: Record<string, string> = {
+  '/guide/getting-started': 'comecando',
+  '/guide/routing': 'rotas',
+  '/guide/middleware': 'middleware',
+  '/guide/request-response': 'requestResponse',
+  '/guide/validation': 'validacao',
+  '/guide/built-in-middleware': 'middlewares',
+  '/guide/openapi-scalar': 'openapi',
+  '/guide/websockets': 'websockets',
+  '/guide/logger': 'logger',
+  '/guide/production': 'producao',
+  '/reference/api': 'api'
+}
+
+const featureKeys = [
+  'radix',
+  'typescript',
+  'validation',
+  'middleware',
+  'openapi',
+  'websockets'
+] as const
+
+const features = featureKeys.map((key) => ({
+  title: t(`features.${key}.title`, lang),
+  text: t(`features.${key}.text`, lang)
+}))
+
+const hello = `import { hyperin } from 'hyperin'
+import { json } from 'hyperin/middleware'
+
+const app = hyperin()
+
+app.use(json())
+
+app.get('/', () => ({ message: 'Hello World' }))
+
+app.listen(3000, () => console.log('http://localhost:3000'))`
+---
+
+<MainLayout>
+  <header class="sticky top-0 z-30 border-b border-border-3 bg-header-bg backdrop-blur-md">
+    <div class="mx-auto flex h-16 max-w-7xl items-center gap-4 px-5 sm:px-8">
+      <a href={localePath('/', lang)} class="flex items-center gap-2.5" aria-label={t('aria.home', lang)}>
+        <Logo />
+        <span class="hidden rounded-full border border-border-2 px-2 py-0.5 font-mono text-[11px] text-muted-4 sm:inline">v{site.version}</span>
+      </a>
+      <nav class="ml-2 hidden items-center gap-1 text-[13px] lg:flex" aria-label={t('aria.mainNav', lang)}>
+        <a href={localePath('/guide/getting-started', lang)} data-i18n="nav.guide" class="rounded-md px-3 py-1.5 text-muted-3 hover:text-page-fg">{t('nav.guide', lang)}</a>
+        <a href={localePath('/reference/api', lang)} data-i18n="nav.reference" class="rounded-md px-3 py-1.5 text-muted-3 hover:text-page-fg">{t('nav.reference', lang)}</a>
+        <a href={site.github} target="_blank" rel="noreferrer" class="rounded-md px-3 py-1.5 text-muted-3 hover:text-page-fg">GitHub ↗</a>
+        <a href={site.npm} target="_blank" rel="noreferrer" class="rounded-md px-3 py-1.5 text-muted-3 hover:text-page-fg">npm ↗</a>
+      </nav>
+      <Button asChild variant="primary" class="ml-auto hidden text-[13px] font-semibold sm:inline-flex">
+        <a href={localePath('/guide/getting-started', lang)} data-i18n="nav.start">{t('nav.start', lang)}</a>
+      </Button>
+      <div class="ml-auto flex items-center gap-2 sm:ml-0"><LanguageSelector /><span class="md:[&>div]:static"><ThemeSwitcher /></span></div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-7xl px-5 sm:px-8">
+    <section class="grid items-center gap-10 py-16 lg:grid-cols-2 lg:py-24">
+      <div>
+        <p class="mb-4 inline-flex items-center gap-2 rounded-full border border-border-2 px-3 py-1 font-mono text-[11px] text-muted-4">
+          <span class="size-1.5 animate-pulse rounded-full bg-accent"></span>
+          v{site.version} · Node.js {site.node} · ESM + TypeScript
+        </p>
+        <h1 class="text-[clamp(38px,6vw,64px)] leading-[1.05] font-bold tracking-[-0.03em]">
+          {t('hero.titleLine1', lang)}<br />{t('hero.titlePrefix', lang)}<span class="bg-gradient-to-r from-midnight-300 to-violet-500 bg-clip-text text-transparent">{t('hero.titleHighlight', lang)}</span><br />{t('hero.titleLine3', lang)}
+        </h1>
+        <p class="mt-5 max-w-135 text-base leading-[1.8] text-muted-2">
+          {t('meta.description', lang)} {t('hero.subtitle', lang)}
+        </p>
+        <div class="mt-7 flex flex-wrap items-center gap-3">
+          <Button asChild variant="primary" class="px-6 py-3 text-sm font-semibold">
+            <a href={localePath('/guide/getting-started', lang)} data-i18n="hero.ctaDocs">{t('hero.ctaDocs', lang)}</a>
+          </Button>
+          <Button asChild variant="secondary" class="px-6 py-3 text-sm hover:border-accent">
+            <a href={site.github} target="_blank" rel="noreferrer" data-i18n="hero.ctaGithub">{t('hero.ctaGithub', lang)}</a>
+          </Button>
+        </div>
+        <div class="mt-6 max-w-85">
+          <CodeBlock title="" lang="bash" prompt="$" code={site.install} />
+        </div>
+      </div>
+      <div>
+        <CodeBlock title="server.ts" code={hello} />
+      </div>
+    </section>
+
+    <section class="border-t border-border-3 py-14">
+      <h2 data-i18n="sections.featuresTitle" class="text-[26px] font-semibold tracking-tight">{t('sections.featuresTitle', lang)}</h2>
+      <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {features.map((f) => (
+          <article class="rounded-2xl border border-border-2 bg-stack-chip-bg p-5 hover:border-accent/60">
+            <h3 class="text-[15px] font-semibold">{f.title}</h3>
+            <p class="mt-2 text-[13.5px] leading-[1.7] text-muted-3">{f.text}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="border-t border-border-3 py-14">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <h2 data-i18n="sections.docsTitle" class="text-[26px] font-semibold tracking-tight">{t('sections.docsTitle', lang)}</h2>
+        <a href={localePath('/guide/getting-started', lang)} data-i18n="sections.docsStart" class="text-[13px] text-accent hover:underline">{t('sections.docsStart', lang)}</a>
+      </div>
+      <div class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {allDocs.map((doc) => (
+          <a href={localePath(doc.href, lang)} class="rounded-xl border border-border-2 bg-stack-chip-bg p-4 transition hover:border-accent/60">
+            <span class="block text-sm font-medium" data-i18n={`docs.${docI18nKeys[doc.href]}`}>{t(`docs.${docI18nKeys[doc.href]}`, lang)}</span>
+            <span class="mt-1 block text-[12.5px] leading-[1.6] text-muted-4">{t(`docDescriptions.${docI18nKeys[doc.href]}`, lang)}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <SupportSection class="mb-12" />
+
+    <Footer />
+  </main>
+</MainLayout>

@@ -1,0 +1,58 @@
+---
+import DocsLayout from '#/layouts/docs.astro'
+import CodeBlock from '#/components/code-block.astro'
+import Callout from '#/components/callout.astro'
+import { websocketsCopy } from '#/data/doc-i18n/websockets'
+import { getLocaleFromPath } from '#/utils/i18n'
+export { localeStaticPaths as getStaticPaths } from '#/utils/i18n'
+
+const lang = getLocaleFromPath(Astro.url.pathname)
+const c = websocketsCopy[lang]
+---
+
+<DocsLayout title={c.title} description={c.description}>
+  <h1>{c.h1}</h1>
+  <p set:html={c.intro} />
+
+  <h2>{c.minH2}</h2>
+  <CodeBlock code={`import { hyperin } from 'hyperin'
+import { websockets } from 'hyperin/websockets'
+
+const app = hyperin()
+
+websockets(app, {
+  // port: 8080,
+  // maxPayload: 1_048_576,
+  // heartbeat: 30_000
+})
+
+app.ws('/chat/:room', ({ socket, params }) => {
+  socket.send(JSON.stringify({ joined: params.room }))
+
+  socket.on('message', (data) => {
+    app.broadcast(JSON.stringify({ room: params.room, data }))
+  })
+})
+
+app.listen(3000)`} />
+
+  <h2>{c.sendH2}</h2>
+  <table>
+    <thead><tr><th>{c.thApi}</th><th>{c.thDesc}</th></tr></thead>
+    <tbody>
+      {c.sendRows.map(([a, d]) => (<tr><td set:html={a} /><td set:html={d} /></tr>))}
+    </tbody>
+  </table>
+
+  <h2>{c.optH2}</h2>
+  <table>
+    <thead><tr><th>{c.thOption}</th><th>{c.thDefault}</th><th>{c.thDesc}</th></tr></thead>
+    <tbody>
+      {c.optRows.map(([a, b, d]) => (<tr><td set:html={a} /><td set:html={b} /><td set:html={d} /></tr>))}
+    </tbody>
+  </table>
+
+  <Callout title={c.calloutTitle}>
+    <Fragment set:html={c.calloutBody} />
+  </Callout>
+</DocsLayout>

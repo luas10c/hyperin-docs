@@ -1,0 +1,63 @@
+---
+import DocsLayout from '#/layouts/docs.astro'
+import CodeBlock from '#/components/code-block.astro'
+import Callout from '#/components/callout.astro'
+import { validationCopy } from '#/data/doc-i18n/validation'
+import { getLocaleFromPath, localePath } from '#/utils/i18n'
+export { localeStaticPaths as getStaticPaths } from '#/utils/i18n'
+
+const lang = getLocaleFromPath(Astro.url.pathname)
+const c = validationCopy[lang]
+---
+
+<DocsLayout title={c.title} description={c.description}>
+  <h1>{c.h1}</h1>
+  <p set:html={c.intro} />
+  <ul>
+    <li><a href="https://zod.dev" target="_blank" rel="noreferrer">Zod</a></li>
+    <li><a href="https://valibot.dev" target="_blank" rel="noreferrer">Valibot</a></li>
+    <li><a href="https://github.com/jquense/yup" target="_blank" rel="noreferrer">Yup</a></li>
+    <li><a href="https://arktype.io" target="_blank" rel="noreferrer">ArkType</a></li>
+    <li><a href="https://effect.website/docs/schema/introduction/" target="_blank" rel="noreferrer">Effect Schema</a></li>
+    <li><a href="https://joi.dev" target="_blank" rel="noreferrer">Joi</a>{c.joiSuffix}</li>
+  </ul>
+
+  <h2>{c.exampleH2}</h2>
+  <CodeBlock code={`import { hyperin } from 'hyperin'
+import { json } from 'hyperin/middleware'
+import { z } from 'zod'
+
+const app = hyperin()
+app.use(json())
+
+app.post('/login', ({ request, response }) => {
+  const { email } = request.body
+  response.status(201)
+  return { email }
+}, {
+  body: z.object({
+    email: z.email(),
+    password: z.string().min(6)
+  })
+})`} />
+
+  <h2>{c.whereH2}</h2>
+  <table>
+    <thead><tr><th>{c.thKey}</th><th>{c.thValidates}</th><th>{c.thNote}</th></tr></thead>
+    <tbody>
+      {c.rows.map(([k, v, n]) => (
+        <tr><td set:html={k} /><td set:html={v} /><td set:html={n} /></tr>
+      ))}
+    </tbody>
+  </table>
+
+  <h2>{c.asyncH2}</h2>
+  <p set:html={c.asyncP} />
+
+  <h2>{c.failH2}</h2>
+  <p set:html={c.failP} />
+
+  <Callout kind="success" title={c.calloutTitle}>
+    <Fragment set:html={c.calloutPrefix} /><a href={localePath('/guide/openapi-scalar', lang)}>{c.calloutLink}</a>.
+  </Callout>
+</DocsLayout>

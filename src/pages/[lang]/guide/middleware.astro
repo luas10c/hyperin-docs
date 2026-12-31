@@ -1,0 +1,76 @@
+---
+import DocsLayout from '#/layouts/docs.astro'
+import CodeBlock from '#/components/code-block.astro'
+import Callout from '#/components/callout.astro'
+import { middlewareCopy } from '#/data/doc-i18n/middleware'
+import { getLocaleFromPath, localePath } from '#/utils/i18n'
+export { localeStaticPaths as getStaticPaths } from '#/utils/i18n'
+
+const lang = getLocaleFromPath(Astro.url.pathname)
+const c = middlewareCopy[lang]
+---
+
+<DocsLayout title={c.title} description={c.description}>
+  <h1>{c.h1}</h1>
+  <p set:html={c.intro} />
+
+  <h2>{c.ctxH2}</h2>
+  <table>
+    <thead><tr><th>{c.thField}</th><th>{c.thDesc}</th></tr></thead>
+    <tbody>
+      {c.ctxRows.map(([k, v]) => (
+        <tr><td set:html={k} /><td set:html={v} /></tr>
+      ))}
+    </tbody>
+  </table>
+
+  <h2>{c.regH2}</h2>
+  <CodeBlock code={`import { hyperin } from 'hyperin'
+import { json } from 'hyperin/middleware'
+
+const app = hyperin()
+
+app.use(json())
+app.use(async ({ request, next }) => {
+  request.locals.startedAt = Date.now()
+  await next()
+})
+
+app.use('/api', ({ request, next }) => {
+  request.locals.apiVersion = 'v1'
+  return next()
+})`} />
+
+  <h2>{c.orderH2}</h2>
+  <ol>
+    {c.orderItems.map((item) => <li set:html={item} />)}
+  </ol>
+  <p set:html={c.orderP} />
+
+  <h2 set:html={c.localsH2} />
+  <p set:html={c.localsP} />
+  <CodeBlock code={`app.use(async ({ request, next }) => {
+  request.locals.user = await currentUser(request)
+  return next()
+})
+
+app.get('/me', ({ request }) => ({ user: request.locals.user }))`} />
+
+  <h2 set:html={c.errorsH2} />
+  <p set:html={c.errorsP1} />
+  <CodeBlock code={`app.use(({ error, response, next }) => {
+  const status = (error as { statusCode?: number }).statusCode ?? 500
+  response.status(status).json({
+    statusCode: status,
+    message: status >= 500 ? 'Internal Server Error' : error.message
+  })
+})`} />
+  <p set:html={c.errorsP2} />
+
+  <Callout kind="warning" title={c.calloutTitle}>
+    <Fragment set:html={c.calloutBody} />
+  </Callout>
+
+  <h2>{c.builtInH2}</h2>
+  <p><Fragment set:html={c.builtInPrefix} /><a href={localePath('/guide/built-in-middleware', lang)}>{c.builtInLink}</a>.</p>
+</DocsLayout>

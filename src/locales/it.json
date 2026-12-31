@@ -1,0 +1,126 @@
+{
+  "meta": {
+    "title": "Hyperin — Microframework veloce per Node.js",
+    "description": "Microframework web veloce e minimalista per Node.js con routing radix-tree, TypeScript end-to-end, validazione Standard Schema, OpenAPI + Scalar e WebSockets.",
+    "ogImageAlt": "Hyperin — microframework veloce per Node.js"
+  },
+  "aria": {
+    "home": "Hyperin — home",
+    "mainNav": "Navigazione principale",
+    "docsNav": "Documentazione",
+    "pagination": "Precedente e successivo"
+  },
+  "nav": {
+    "guide": "Guida",
+    "reference": "Riferimento API",
+    "start": "Inizia ora"
+  },
+  "hero": {
+    "titleLine1": "Il microframework",
+    "titlePrefix": "più ",
+    "titleHighlight": "veloce",
+    "titleLine3": "per Node.js.",
+    "subtitle": "Esperienza familiare come Express, nucleo minimale e prestazioni al centro — dal routing radix-tree al fast-path degli handler.",
+    "ctaDocs": "Leggi la documentazione",
+    "ctaGithub": "Vedi su GitHub ↗"
+  },
+  "sections": {
+    "featuresTitle": "Tutto ciò che ti aspetti. Quasi nient'altro.",
+    "docsTitle": "Documentazione",
+    "docsStart": "Inizia dalla guida →"
+  },
+  "features": {
+    "radix": {
+      "title": "Routing radix-tree",
+      "text": "Albero radix con fast-path per handler singoli: dispatch minimo per richiesta, senza strati inutili."
+    },
+    "typescript": {
+      "title": "Vero TypeScript",
+      "text": "Parametri di rotta, query, body e file inferiti dai tipi — gli handler concatenati affinano la richiesta a ogni passaggio."
+    },
+    "validation": {
+      "title": "Validazione Standard Schema",
+      "text": "Zod, Valibot, Yup, ArkType, Joi, Effect Schema… qualsiasi libreria Standard Schema direttamente nelle opzioni della rotta."
+    },
+    "middleware": {
+      "title": "Middleware integrati",
+      "text": "JSON, urlencoded, CORS, sicurezza (CSP/HSTS), compressione, cookie firmati, multipart, file statici, throttler e timeout."
+    },
+    "openapi": {
+      "title": "OpenAPI + Scalar",
+      "text": "Genera il documento OpenAPI dalle rotte ed esponi la UI interattiva Scalar su /docs con un solo import."
+    },
+    "websockets": {
+      "title": "WebSockets, logger e graceful shutdown",
+      "text": "Hub WebSocket con broadcast, logger strutturato con transport asincroni e arresto pulito su SIGTERM/SIGINT."
+    }
+  },
+  "search": {
+    "placeholder": "Cerca nella documentazione…  ( / )",
+    "aria": "Cerca nella documentazione",
+    "empty": "Nessun risultato.",
+    "navigate": "Naviga",
+    "select": "Apri",
+    "close": "Chiudi"
+  },
+  "groups": {
+    "guide": "Guida",
+    "resources": "Risorse integrate",
+    "production": "Produzione e riferimento"
+  },
+  "docs": {
+    "comecando": "Per iniziare",
+    "rotas": "Route e routing",
+    "middleware": "Middleware",
+    "requestResponse": "Request e Response",
+    "validacao": "Validazione",
+    "middlewares": "Middleware integrati",
+    "openapi": "OpenAPI e Scalar",
+    "websockets": "WebSockets",
+    "logger": "Logger",
+    "producao": "Produzione",
+    "api": "Riferimento API"
+  },
+  "docDescriptions": {
+    "comecando": "Installazione, Hello World e il tuo primo server",
+    "rotas": "Radix-tree, parametri, route(), mount() e metodi HTTP",
+    "middleware": "Pipeline, next(), scope per percorso e gestione degli errori",
+    "requestResponse": "params, query, body, cookies, json(), status() e altro",
+    "validacao": "Schema di rotta e Standard Schema (Zod, Valibot, Yup…)",
+    "middlewares": "JSON, CORS, sicurezza, compressione, multipart, statici, throttler e timeout",
+    "openapi": "Documento OpenAPI generato dalle rotte e UI Scalar su /docs",
+    "websockets": "Rotte ws(), broadcast() e invio mirato",
+    "logger": "Log strutturati, livelli, metadati e transport asincroni",
+    "producao": "trust proxy, arresto pulito e buone pratiche",
+    "api": "Tutti i metodi di app, request, response e i subpath del pacchetto"
+  },
+  "footer": {
+    "madeFor": "Creato per Node.js",
+    "support": "Supporta il progetto"
+  },
+  "support": {
+    "title": "Supporta Hyperin",
+    "description": "Hyperin è mantenuto in modo indipendente da un unico sviluppatore nel tempo libero. Se ti è stato utile, offri un caffè per sostenere il progetto.",
+    "cta": "Buy Me a Coffee"
+  },
+  "theme": {
+    "light": "Tema chiaro",
+    "dark": "Tema scuro",
+    "system": "Tema di sistema"
+  },
+  "code": {
+    "copy": "Copia",
+    "copied": "Copiato!"
+  },
+  "notFound": {
+    "metaTitle": "404 — Pagina non trovata",
+    "title": "Questa rotta non esiste.",
+    "description": "Come una buona risposta 404 di Hyperin — ma qui puoi tornare alla documentazione.",
+    "home": "Home",
+    "guide": "Vai alla guida"
+  },
+  "pagination": {
+    "prev": "← Precedente",
+    "next": "Successivo →"
+  }
+}

@@ -1,0 +1,91 @@
+---
+import globals from './globals.css?url'
+import Scrollable from '#/components/scrollable.astro'
+import { highlightThemeCss } from '#/utils/highlight'
+import { getLocaleFromPath, localePath, locales, t } from '#/utils/i18n'
+
+const { title, description } = Astro.props as {
+  title?: string
+  description?: string
+}
+const lang = getLocaleFromPath(Astro.url.pathname)
+const siteTitle = title ? `${title} · Hyperin` : t('meta.title', lang)
+const siteDescription = description ?? t('meta.description', lang)
+const siteUrl = 'https://luas10c.github.io/'
+const ogImage = `${siteUrl}og.jpeg`
+const basePath = Astro.url.pathname.replace(new RegExp(`^/${lang}(?=/|$)`), '') || '/'
+const ogImageAlt = t('meta.ogImageAlt', lang)
+
+const themeInitScript = `(function () {
+  const storageKey = 'theme-preference';
+  const media = window.matchMedia('(prefers-color-scheme: dark)');
+  function applyTheme(theme) {
+    const resolved = theme === 'system' ? (media.matches ? 'dark' : 'light') : theme;
+    document.documentElement.dataset.theme = resolved;
+    document.documentElement.dataset.userTheme = theme;
+    document.documentElement.classList.toggle('dark', resolved === 'dark');
+    window.dispatchEvent(new CustomEvent('themechange', { detail: { theme, resolved } }));
+  }
+  const storedTheme = localStorage.getItem(storageKey) || 'dark';
+  applyTheme(storedTheme);
+  media.addEventListener('change', function () {
+    if ((localStorage.getItem(storageKey) || 'dark') === 'system') applyTheme('system');
+  });
+  window.__setPreferredTheme = function (theme) {
+    localStorage.setItem(storageKey, theme);
+    applyTheme(theme);
+  };
+})();`
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="description" content={siteDescription} />
+    <meta name="keywords" content="hyperin, nodejs, typescript, framework web, microframework, radix-tree, openapi, scalar, websockets, express, fastify" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="Luciano Alves" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={siteTitle} />
+    <meta property="og:description" content={siteDescription} />
+    <meta property="og:url" content={siteUrl} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta property="og:image:width" content="2400" />
+    <meta property="og:image:height" content="1260" />
+    <meta property="og:locale" content={lang === 'pt' ? 'pt_BR' : lang} />
+    {
+      locales.map(({ code }) => (
+        <link
+          rel="alternate"
+          hreflang={code}
+          href={new URL(localePath(basePath, code), siteUrl).toString()}
+        />
+      ))
+    }
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={siteTitle} />
+    <meta name="twitter:description" content={siteDescription} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
+    <title>{siteTitle}</title>
+    <link rel="icon" type="image/png" href="/icon.png" />
+    <link rel="apple-touch-icon" href="/icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@300;400;500&family=Geist:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline set:html={themeInitScript} />
+    <link rel="preload" href={globals} as="style" />
+    <link rel="stylesheet" href={globals} />
+    <style set:html={highlightThemeCss} />
+  </head>
+  <body>
+    <Scrollable>
+      <slot />
+    </Scrollable>
+  </body>
+</html>

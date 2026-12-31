@@ -1,0 +1,117 @@
+---
+import Button from '#/components/button.astro'
+import Tooltip from '#/components/tooltip.astro'
+import { highlightCode } from '#/utils/highlight'
+import { getLocaleFromPath, t } from '#/utils/i18n'
+
+import CheckIcon from '#/assets/check.svg'
+import CopyIcon from '#/assets/copy.svg'
+
+const { code, title, lang = 'ts', prompt } = Astro.props as {
+  code: string
+  title?: string
+  lang?: string
+  /** Prefixo decorativo (ex.: "$") — não selecionável nem copiável. */
+  prompt?: string
+}
+
+const highlighted = highlightCode(code, lang)
+// O prompt entra depois do highlight (para o comando continuar
+// tokenizado) e é marcado para ser ignorado na seleção/cópia.
+const highlightedHtml = prompt
+  ? highlighted.replace(
+      '<code>',
+      `<code><span data-code-prompt aria-hidden="true" class="select-none text-muted-4">${prompt} </span>`
+    )
+  : highlighted
+const label = title ?? lang
+const currentLang = getLocaleFromPath(Astro.url.pathname)
+const copyLabel = t('code.copy', currentLang)
+---
+
+<figure class="group/code relative my-5 overflow-hidden rounded-xl border border-code-border bg-code-bg">
+  {
+    label ? (
+      <figcaption class="flex items-center justify-between border-b border-code-border px-4 py-1.5">
+        <span class="font-mono text-[11px] tracking-wide text-muted-4">{label}</span>
+        <Tooltip label={copyLabel} i18nKey="code.copy">
+          <Button
+            variant="ghost"
+            data-copy-code
+            aria-label={copyLabel}
+            class="bg-code-bg px-2 py-1 text-muted-4 hover:text-page-fg">
+            <span data-icon-copy class="inline-flex">
+              <CopyIcon class="size-4" />
+            </span>
+            <span data-icon-check class="hidden text-accent">
+              <CheckIcon class="size-4" />
+            </span>
+          </Button>
+        </Tooltip>
+      </figcaption>
+    ) : (
+      <div class="absolute inset-y-0 right-2 z-10 flex items-center">
+        <Tooltip label={copyLabel} i18nKey="code.copy">
+          <Button
+            variant="ghost"
+            data-copy-code
+            aria-label={copyLabel}
+            class="bg-code-bg px-2 py-1 text-muted-4 hover:text-page-fg">
+            <span data-icon-copy class="inline-flex">
+              <CopyIcon class="size-4" />
+            </span>
+            <span data-icon-check class="hidden text-accent">
+              <CheckIcon class="size-4" />
+            </span>
+          </Button>
+        </Tooltip>
+      </div>
+    )
+  }
+  <Fragment set:html={highlightedHtml} />
+</figure>
+
+<script>
+  import { t } from '#/utils/i18n'
+
+  for (const button of document.querySelectorAll('[data-copy-code]')) {
+    let resetTimer: ReturnType<typeof setTimeout> | undefined
+
+    button.addEventListener('click', async () => {
+      const figure = button.closest('figure')
+      const codeElement = figure?.querySelector('code')
+      // Remove o prompt decorativo ("$" etc.) do texto copiado.
+      const codeClone = codeElement?.cloneNode(true) as Element | undefined
+      codeClone?.querySelectorAll('[data-code-prompt]').forEach((el) => el.remove())
+      const code = codeClone?.textContent ?? ''
+      await navigator.clipboard.writeText(code)
+
+      const copyIcon = figure?.querySelector('[data-icon-copy]')
+      const checkIcon = figure?.querySelector('[data-icon-check]')
+      // A bubble do tooltip vive em portal no <body> (ver tooltip.astro):
+      // localizada pela associação root -> bubble, com fallback no figure.
+      const tooltipRoot = figure?.querySelector('[data-tooltip-root]')
+      const tooltipId = tooltipRoot?.getAttribute('data-tooltip-id')
+      const bubble = tooltipId
+        ? document.querySelector(`[data-tooltip-bubble-for="${tooltipId}"]`)
+        : figure?.querySelector('[data-tooltip-bubble]')
+
+      copyIcon?.classList.add('hidden')
+      copyIcon?.classList.remove('inline-flex')
+      checkIcon?.classList.remove('hidden')
+      checkIcon?.classList.add('inline-flex')
+      if (bubble) bubble.textContent = t('code.copied')
+      button.setAttribute('aria-label', t('code.copied'))
+
+      clearTimeout(resetTimer)
+      resetTimer = setTimeout(() => {
+        copyIcon?.classList.remove('hidden')
+        copyIcon?.classList.add('inline-flex')
+        checkIcon?.classList.add('hidden')
+        checkIcon?.classList.remove('inline-flex')
+        if (bubble) bubble.textContent = t('code.copy')
+        button.setAttribute('aria-label', t('code.copy'))
+      }, 1600)
+    })
+  }
+</script>

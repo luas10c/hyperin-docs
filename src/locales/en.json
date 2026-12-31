@@ -1,0 +1,126 @@
+{
+  "meta": {
+    "title": "Hyperin — Fast microframework for Node.js",
+    "description": "Fast, minimalist web microframework for Node.js with radix-tree routing, end-to-end TypeScript, Standard Schema validation, OpenAPI + Scalar, and WebSockets.",
+    "ogImageAlt": "Hyperin — fast microframework for Node.js"
+  },
+  "aria": {
+    "home": "Hyperin — home",
+    "mainNav": "Main",
+    "docsNav": "Documentation",
+    "pagination": "Previous and next"
+  },
+  "nav": {
+    "guide": "Guide",
+    "reference": "API reference",
+    "start": "Get started"
+  },
+  "hero": {
+    "titleLine1": "The",
+    "titlePrefix": "",
+    "titleHighlight": "fastest",
+    "titleLine3": "microframework for Node.js.",
+    "subtitle": "Familiar Express feel, minimal core, and performance at the center — from radix-tree routing to handler fast-paths.",
+    "ctaDocs": "Read the documentation",
+    "ctaGithub": "View on GitHub ↗"
+  },
+  "sections": {
+    "featuresTitle": "Everything you expect. Almost nothing you don't need.",
+    "docsTitle": "Documentation",
+    "docsStart": "Start with the guide →"
+  },
+  "features": {
+    "radix": {
+      "title": "Radix-tree routing",
+      "text": "Radix tree with a fast-path for single handlers: minimal dispatch per request, no unnecessary layers."
+    },
+    "typescript": {
+      "title": "True TypeScript",
+      "text": "Route params, query, body, and files inferred from types — chained handlers refine the request at every step."
+    },
+    "validation": {
+      "title": "Standard Schema validation",
+      "text": "Zod, Valibot, Yup, ArkType, Joi, Effect Schema… any Standard Schema library, right in the route options."
+    },
+    "middleware": {
+      "title": "Built-in middleware",
+      "text": "JSON, urlencoded, CORS, security (CSP/HSTS), compression, signed cookies, multipart, static files, throttler, and timeout."
+    },
+    "openapi": {
+      "title": "OpenAPI + Scalar",
+      "text": "Generate the OpenAPI document from your routes and expose the interactive Scalar UI at /docs with one import."
+    },
+    "websockets": {
+      "title": "WebSockets, logger, and graceful shutdown",
+      "text": "WebSocket hub with broadcast, structured logger with async transports, and graceful shutdown on SIGTERM/SIGINT."
+    }
+  },
+  "search": {
+    "placeholder": "Search the documentation…  ( / )",
+    "aria": "Search the documentation",
+    "empty": "Nothing found.",
+    "navigate": "Navigate",
+    "select": "Open",
+    "close": "Close"
+  },
+  "groups": {
+    "guide": "Guide",
+    "resources": "Built-in resources",
+    "production": "Production & reference"
+  },
+  "docs": {
+    "comecando": "Getting started",
+    "rotas": "Routes and routing",
+    "middleware": "Middleware",
+    "requestResponse": "Request and Response",
+    "validacao": "Validation",
+    "middlewares": "Built-in middleware",
+    "openapi": "OpenAPI and Scalar",
+    "websockets": "WebSockets",
+    "logger": "Logger",
+    "producao": "Production",
+    "api": "API reference"
+  },
+  "docDescriptions": {
+    "comecando": "Installation, Hello World, and your first server",
+    "rotas": "Radix-tree, parameters, route(), mount(), and HTTP methods",
+    "middleware": "Pipeline, next(), path scoping, and error handling",
+    "requestResponse": "params, query, body, cookies, json(), status(), and more",
+    "validacao": "Route schemas and Standard Schema (Zod, Valibot, Yup…)",
+    "middlewares": "JSON, CORS, security, compression, multipart, static, throttler, and timeout",
+    "openapi": "OpenAPI document generated from routes and Scalar UI at /docs",
+    "websockets": "ws() routes, broadcast(), and targeted sending",
+    "logger": "Structured logs, levels, metadata, and async transports",
+    "producao": "trust proxy, graceful shutdown, and best practices",
+    "api": "All app, request, response methods and package subpaths"
+  },
+  "footer": {
+    "madeFor": "Built for Node.js",
+    "support": "Support the project"
+  },
+  "support": {
+    "title": "Support Hyperin",
+    "description": "Hyperin is independently maintained by a single developer in their spare time. If it helped you, consider buying a coffee to support ongoing development and documentation.",
+    "cta": "Buy Me a Coffee"
+  },
+  "theme": {
+    "light": "Light theme",
+    "dark": "Dark theme",
+    "system": "System theme"
+  },
+  "code": {
+    "copy": "Copy",
+    "copied": "Copied!"
+  },
+  "notFound": {
+    "metaTitle": "404 — Page not found",
+    "title": "This route does not exist.",
+    "description": "Like a good Hyperin 404 response — but here you can head back to the documentation.",
+    "home": "Home",
+    "guide": "Go to the guide"
+  },
+  "pagination": {
+    "prev": "← Previous",
+    "next": "Next →"
+  }
+}

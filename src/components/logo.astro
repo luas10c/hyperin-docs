@@ -1,0 +1,12 @@
+---
+import LogoSvg from '#/assets/logo.svg'
+
+// Logo final (ícone + wordmark) em src/assets/logo.svg.
+// O SVG é branco fixo (#FFFFFF); globals.css sobrescreve o fill das
+// paths para currentColor, então a cor acompanha o tema.
+const { size = 36 } = Astro.props as { size?: number }
+---
+
+<span data-hyperin-logo class="inline-flex shrink-0 items-center" aria-hidden="true">
+  <LogoSvg style={`height:${size}px;width:auto`} />
+</span>

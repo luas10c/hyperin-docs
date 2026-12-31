@@ -1,0 +1,57 @@
+---
+import DocsLayout from '#/layouts/docs.astro'
+import CodeBlock from '#/components/code-block.astro'
+import Callout from '#/components/callout.astro'
+import { requestResponseCopy } from '#/data/doc-i18n/request-response'
+import { getLocaleFromPath, localePath } from '#/utils/i18n'
+export { localeStaticPaths as getStaticPaths } from '#/utils/i18n'
+
+const lang = getLocaleFromPath(Astro.url.pathname)
+const c = requestResponseCopy[lang]
+---
+
+<DocsLayout title={c.title} description={c.description}>
+  <h1>{c.h1}</h1>
+  <p set:html={c.intro} />
+
+  <h2><code>request</code></h2>
+  <table>
+    <thead><tr><th>{c.thMember}</th><th>{c.thDesc}</th></tr></thead>
+    <tbody>
+      {c.reqRows.map(([k, v]) => (
+        <tr><td set:html={k} /><td set:html={v} /></tr>
+      ))}
+    </tbody>
+  </table>
+  <CodeBlock code={`app.get('/users/:id', ({ request, response }) => {
+  const { id } = request.params
+  const page = request.query.page          // ?page=2
+  const ua = request.get('user-agent')
+  if (request.is('application/json')) { /* … */ }
+  return response.json({ id, page, ua })
+})`} />
+
+  <h2><code>response</code></h2>
+  <table>
+    <thead><tr><th>{c.thMethod}</th><th>{c.thDesc}</th></tr></thead>
+    <tbody>
+      {c.resRows.map(([k, v]) => (
+        <tr><td set:html={k} /><td set:html={v} /></tr>
+      ))}
+    </tbody>
+  </table>
+
+  <h2>{c.returnH2}</h2>
+  <p set:html={c.returnP} />
+  <CodeBlock code={`app.get('/ping', () => 'pong')
+app.get('/time', async () => ({ now: Date.now() }))
+
+app.post('/users', ({ response }) => {
+  response.status(201)
+  return { created: true }
+})`} />
+
+  <Callout kind="info" title={c.calloutTitle}>
+    <Fragment set:html={c.calloutPrefix} /><a href={localePath('/guide/openapi-scalar', lang)}>{c.calloutLink}</a><Fragment set:html={c.calloutSuffix} />
+  </Callout>
+</DocsLayout>

@@ -1,0 +1,27 @@
+---
+import MainLayout from '#/layouts/main.astro'
+import Button from '#/components/button.astro'
+import Logo from '#/components/logo.astro'
+import { t } from '#/utils/i18n'
+---
+
+<MainLayout title={t('notFound.metaTitle', 'pt')}>
+  <main class="flex min-h-screen items-center justify-center px-5 py-16">
+    <section class="flex max-w-140 flex-col items-center text-center">
+      <Logo size={72} />
+      <p class="mt-8 font-mono text-xs tracking-[0.2em] text-muted-5 uppercase">404 · Not Found</p>
+      <h1 data-i18n="notFound.title" class="mt-3 text-[clamp(32px,7vw,52px)] leading-tight font-bold tracking-tight">{t('notFound.title', 'pt')}</h1>
+      <p class="mt-4 text-[15px] leading-[1.8] text-muted-2">
+        <code class="font-mono text-[13px] text-page-fg">{"{ \"statusCode\": 404, \"message\": \"Not Found\" }"}</code> — <span data-i18n="notFound.description">{t('notFound.description', 'pt')}</span>
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <Button asChild variant="secondary" class="px-5 py-2.5 text-[13px] hover:border-accent">
+          <a href="/pt" data-i18n="notFound.home">{t('notFound.home', 'pt')}</a>
+        </Button>
+        <Button asChild variant="primary" class="px-5 py-2.5 text-[13px] font-semibold">
+          <a href="/pt/guide/getting-started" data-i18n="notFound.guide">{t('notFound.guide', 'pt')}</a>
+        </Button>
+      </div>
+    </section>
+  </main>
+</MainLayout>

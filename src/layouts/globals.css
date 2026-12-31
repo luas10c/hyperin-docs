@@ -1,0 +1,270 @@
+@import 'overlayscrollbars/styles/overlayscrollbars.css';
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Geist', sans-serif;
+  --font-mono: 'Geist Mono', monospace;
+
+  /* usados pelo componente Button (variante primary) */
+  --color-midnight-300: oklch(0.79 0.13 286);
+  --color-midnight-400: oklch(0.69 0.18 282);
+  --color-midnight-900: oklch(0.25 0.11 274);
+}
+
+@theme inline {
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-code-bg: var(--code-bg);
+  --color-code-border: var(--code-border);
+  --color-code-fg: var(--code-fg);
+  --color-header-bg: var(--header-bg);
+  --color-page-bg: var(--page-bg);
+  --color-page-fg: var(--page-fg);
+  --color-muted-2: var(--muted-2);
+  --color-muted-3: var(--muted-3);
+  --color-muted-4: var(--muted-4);
+  --color-muted-5: var(--muted-5);
+  --color-muted-6: var(--muted-6);
+  --color-border-2: var(--border-2);
+  --color-border-3: var(--border-3);
+  --color-switcher-bg: var(--switcher-bg);
+  --color-switcher-border: var(--switcher-border);
+  --color-switcher-active-bg: var(--switcher-active-bg);
+  --color-switcher-active-fg: var(--switcher-active-fg);
+  --color-switcher-fg: var(--switcher-fg);
+  --color-stack-chip-bg: var(--stack-chip-bg);
+  --color-stack-chip-bg-hover: var(--stack-chip-bg-hover);
+  --color-stack-chip-border-hover: var(--stack-chip-border-hover);
+  --color-stack-chip-fg: var(--stack-chip-fg);
+  --color-stack-chip-fg-hover: var(--stack-chip-fg-hover);
+  --color-inline-highlight: var(--inline-highlight);
+  --color-tooltip-bg: var(--tooltip-bg);
+  --color-tooltip-border: var(--tooltip-border);
+  --color-tooltip-fg: var(--tooltip-fg);
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: dark;
+  /* midnight-400 (roxo) */
+  --accent: oklch(0.69 0.18 282);
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+  --code-bg: #1e1e1e;
+  --code-border: #232a35;
+  --code-fg: #d6deeb;
+  --header-bg: rgba(18, 18, 18, 0.86);
+  --page-bg: #121212;
+  --page-fg: #e8e6e0;
+  --muted-2: #9d988f;
+  --muted-3: #8b867d;
+  --muted-4: #847f76;
+  --muted-5: #817c74;
+  --muted-6: #7f7a72;
+  --border-2: #262626;
+  --border-3: #212121;
+  --switcher-bg: rgba(28, 28, 28, 0.72);
+  --switcher-border: rgba(42, 42, 42, 0.8);
+  --switcher-active-bg: rgba(232, 230, 224, 0.08);
+  --switcher-active-fg: #e8e6e0;
+  --switcher-fg: #9d988f;
+  --stack-chip-bg: rgba(255, 255, 255, 0.04);
+  --stack-chip-bg-hover: rgba(255, 255, 255, 0.07);
+  --stack-chip-border-hover: #353530;
+  --stack-chip-fg: #9d988f;
+  --stack-chip-fg-hover: #d2ccc2;
+  --inline-highlight: #d4d0c8;
+  --tooltip-bg: rgba(23, 23, 21, 0.96);
+  --tooltip-border: rgba(255, 255, 255, 0.08);
+  --tooltip-fg: #e4dfd6;
+  --scrollbar-track: rgba(255, 255, 255, 0.02);
+  --scrollbar-handle: #21211d;
+  --scrollbar-handle-hover: #2a2a25;
+  --scrollbar-handle-active: #32322d;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  /* midnight-700 (roxo escuro, para contraste no tema claro) */
+  --accent: oklch(0.45 0.22 274);
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+  --code-bg: #f6f8fa;
+  --code-border: #d8dee4;
+  --code-fg: #1f2328;
+  --header-bg: rgba(244, 241, 235, 0.88);
+  --page-bg: #f4f1eb;
+  --page-fg: #121212;
+  --muted-2: #6b635d;
+  --muted-3: #5c544d;
+  --muted-4: #4f4741;
+  --muted-5: #433c37;
+  --muted-6: #3b3530;
+  --border-2: #cfc7bc;
+  --border-3: #dbd4cb;
+  --switcher-bg: rgba(255, 252, 246, 0.92);
+  --switcher-border: rgba(45, 41, 37, 0.16);
+  --switcher-active-bg: rgba(18, 18, 18, 0.1);
+  --switcher-active-fg: #121212;
+  --switcher-fg: #3b3530;
+  --stack-chip-bg: rgba(18, 18, 18, 0.05);
+  --stack-chip-bg-hover: rgba(18, 18, 18, 0.09);
+  --stack-chip-border-hover: #a69e94;
+  --stack-chip-fg: #3b3530;
+  --stack-chip-fg-hover: #121212;
+  --inline-highlight: #2f2a26;
+  --tooltip-bg: rgba(255, 250, 242, 0.98);
+  --tooltip-border: rgba(18, 18, 18, 0.16);
+  --tooltip-fg: #1f1b18;
+  --scrollbar-track: rgba(18, 18, 18, 0.04);
+  --scrollbar-handle: rgba(18, 18, 18, 0.18);
+  --scrollbar-handle-hover: rgba(18, 18, 18, 0.26);
+  --scrollbar-handle-active: rgba(18, 18, 18, 0.34);
+}
+
+html {
+  background: var(--page-bg);
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply min-h-screen antialiased;
+  font-family: var(--font-sans);
+  background: var(--page-bg);
+  color: var(--page-fg);
+}
+
+[data-hyperin-logo] {
+  color: var(--page-fg);
+}
+[data-hyperin-logo] svg path {
+  fill: currentColor;
+}
+
+/* Blocos do @tanstack/highlight (HTML pré-renderizado no CodeBlock);
+   cores vêm das variáveis --th-* geradas pelo tema em main.astro. */
+pre.th-code {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* Fundo do bloco mais claro que o da página (o tema do highlight
+   traria o seu próprio --th-background por baixo desta regra). */
+figure pre.th-code {
+  background: var(--code-bg);
+}
+
+.docs-content {
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--muted-2);
+}
+.docs-content > h1 { font-size: 36px; line-height: 1.2; font-weight: 650; letter-spacing: -0.02em; color: var(--page-fg); margin-bottom: 12px; }
+.docs-content > h2 { font-size: 24px; font-weight: 620; letter-spacing: -0.015em; color: var(--page-fg); margin: 40px 0 12px; padding-top: 20px; border-top: 1px solid var(--border-3); }
+.docs-content > h3 { font-size: 17px; font-weight: 600; color: var(--page-fg); margin: 28px 0 8px; }
+.docs-content p { margin: 10px 0; }
+.docs-content a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.docs-content ul, .docs-content ol { margin: 10px 0 10px 22px; }
+.docs-content ul { list-style: disc; }
+.docs-content ol { list-style: decimal; }
+.docs-content li { margin: 5px 0; }
+.docs-content code:not(pre code) { font-family: var(--font-mono); font-size: 12.5px; background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--page-fg) 10%, transparent); border-radius: 6px; padding: 1px 6px; color: var(--page-fg); }
+.docs-content strong { color: var(--page-fg); font-weight: 600; }
+.docs-content table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 13.5px; display: block; overflow-x: auto; }
+.docs-content th { text-align: left; padding: 9px 12px; border-bottom: 2px solid var(--border-2); color: var(--page-fg); font-weight: 600; white-space: nowrap; }
+.docs-content td { padding: 9px 12px; border-bottom: 1px solid var(--border-3); vertical-align: top; }
+.docs-content td code:first-child { white-space: nowrap; }
+
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--page-fg) 14%, transparent);
+}
+
+/* Scrollbar padronizado (componente Scrollable + OverlayScrollbars) */
+[data-scrollable] {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+[data-scrollable]::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+.os-theme-portfolio {
+  --os-size: 12px;
+  --os-padding-perpendicular: 3px;
+  --os-padding-axis: 8px;
+  --os-track-border-radius: 999px;
+  --os-handle-border-radius: 999px;
+  --os-handle-min-size: 56px;
+  --os-handle-interactive-area-offset: 2px;
+  --os-track-bg: var(--scrollbar-track);
+  --os-track-bg-hover: var(--scrollbar-track);
+  --os-track-bg-active: var(--scrollbar-track);
+  --os-handle-bg: var(--scrollbar-handle);
+  --os-handle-bg-hover: var(--scrollbar-handle-hover);
+  --os-handle-bg-active: var(--scrollbar-handle-active);
+}
+
+.os-scrollbar.os-theme-portfolio.os-scrollbar-vertical {
+  width: 10px;
+}
+
+.os-scrollbar.os-theme-portfolio {
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+.os-scrollbar.os-theme-portfolio:hover,
+.os-host[data-scroll-active='true'] .os-scrollbar.os-theme-portfolio,
+[data-scrollable][data-scroll-active='true'] .os-scrollbar.os-theme-portfolio,
+.os-scrollbar.os-theme-portfolio.os-scrollbar-interaction {
+  opacity: 1;
+}
+
+.os-scrollbar.os-theme-portfolio .os-scrollbar-track {
+  border-radius: 999px;
+  opacity: 0;
+  transition:
+    opacity 180ms ease,
+    background-color 180ms ease;
+}
+
+.os-scrollbar.os-theme-portfolio .os-scrollbar-handle {
+  min-height: 56px;
+  border-radius: 999px;
+  opacity: 0;
+  transition:
+    opacity 180ms ease,
+    background-color 180ms ease;
+}
+
+.os-scrollbar.os-theme-portfolio:hover .os-scrollbar-track,
+[data-scrollable][data-scroll-active='true']
+  .os-scrollbar.os-theme-portfolio
+  .os-scrollbar-track,
+.os-scrollbar.os-theme-portfolio.os-scrollbar-interaction .os-scrollbar-track {
+  opacity: 1;
+}
+
+.os-scrollbar.os-theme-portfolio:hover .os-scrollbar-handle,
+[data-scrollable][data-scroll-active='true']
+  .os-scrollbar.os-theme-portfolio
+  .os-scrollbar-handle,
+.os-scrollbar.os-theme-portfolio.os-scrollbar-interaction .os-scrollbar-handle {
+  opacity: 1;
+}
+
+.os-scrollbar.os-theme-portfolio:hover .os-scrollbar-handle {
+  background: var(--scrollbar-handle-hover);
+}
+
+.os-scrollbar.os-theme-portfolio .os-scrollbar-handle:active {
+  background: var(--scrollbar-handle-active);
+}

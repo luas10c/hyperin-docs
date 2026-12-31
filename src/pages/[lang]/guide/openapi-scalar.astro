@@ -1,0 +1,65 @@
+---
+import DocsLayout from '#/layouts/docs.astro'
+import CodeBlock from '#/components/code-block.astro'
+import Callout from '#/components/callout.astro'
+import { openapiScalarCopy } from '#/data/doc-i18n/openapi-scalar'
+import { getLocaleFromPath, localePath } from '#/utils/i18n'
+export { localeStaticPaths as getStaticPaths } from '#/utils/i18n'
+
+const lang = getLocaleFromPath(Astro.url.pathname)
+const c = openapiScalarCopy[lang]
+---
+
+<DocsLayout title={c.title} description={c.description}>
+  <h1>{c.h1}</h1>
+  <p set:html={c.intro} />
+
+  <h2>{c.genH2}</h2>
+  <CodeBlock code={`import { hyperin } from 'hyperin'
+import { openapi } from 'hyperin/openapi'
+
+const app = hyperin()
+
+openapi(app, {
+  documentation: {
+    info: { title: 'My API', version: '1.0.0' }
+  }
+})
+
+// GET /openapi.json`} />
+  <p set:html={c.genP} />
+
+  <h2>{c.docH2}</h2>
+  <p set:html={c.docP1} />
+  <CodeBlock code={`app.post('/users', createUser, {
+  body: z.object({ name: z.string(), email: z.email() }),
+  summary: 'Create user',
+  description: 'Creates a user and returns 201.',
+  operationId: 'createUser',
+  tags: ['users'],
+  deprecated: false,
+  responses: {
+    201: { description: 'Created' }
+  }
+})`} />
+  <p set:html={c.docP2} />
+  <Callout title={c.bonusTitle}>
+    <Fragment set:html={c.bonusPrefix} /><a href={localePath('/guide/request-response', lang)}>{c.bonusLink}</a>.
+  </Callout>
+
+  <h2>{c.uiH2}</h2>
+  <CodeBlock code={`import { scalar } from 'hyperin/scalar'
+
+scalar(app)
+
+scalar(app, {
+  path: '/docs',
+  url: '/openapi.json',
+  configuration: { theme: 'purple', layout: 'modern' }
+})`} />
+  <p set:html={c.uiP} />
+
+  <Callout kind="warning" title={c.orderTitle}>
+    <Fragment set:html={c.orderBody} />
+  </Callout>
+</DocsLayout>

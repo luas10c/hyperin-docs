@@ -1,0 +1,357 @@
+import type { LocaleCode } from '#/utils/i18n'
+
+export interface GettingStartedCopy {
+  title: string
+  description: string
+  h1: string
+  intro: string
+  installH2: string
+  installP: string
+  helloH2: string
+  helloP: string
+  tsniteH2: string
+  tsniteP: string
+  tsniteTipTitle: string
+  tsniteTipBody: string
+  jsH2: string
+  jsP: string
+  postH2: string
+  postP: string
+  detailsPrefix: string
+  detailsLink: string
+  subpathsH2: string
+  thImport: string
+  thContent: string
+  subpaths: [string, string, string, string, string, string, string]
+  nextTitle: string
+  nextPrefix: string
+  nextLink: string
+  nextSuffix: string
+}
+
+export const gettingStartedCopy: Record<LocaleCode, GettingStartedCopy> = {
+  pt: {
+    title: 'Começando',
+    description: 'Instale o Hyperin e crie seu primeiro servidor Node.js em TypeScript ou JavaScript.',
+    h1: 'Começando',
+    intro: 'O Hyperin é um microframework web para Node.js com sentimento familiar ao Express, núcleo mínimo e foco em performance: roteamento radix-tree, <em>fast-path</em> para handlers únicos e tipos inferidos de ponta a ponta.',
+    installH2: 'Instalação',
+    installP: 'Requer <strong>Node.js ≥ 20.11.0</strong>. O pacote é ESM (<code>"type": "module"</code>) e distribuído com tipos TypeScript.',
+    helloH2: 'Hello World',
+    helloP: 'Handlers que retornam um objeto ou array são serializados como JSON automaticamente; retornar uma <code>string</code> envia <code>text/plain</code>. Retornar <code>undefined</code> não escreve nada — use <code>response</code> nesses casos.',
+    tsniteH2: 'Executando TypeScript com tsnite',
+    tsniteP: 'Para rodar seus arquivos TypeScript diretamente, recomendamos o <strong>tsnite</strong>:',
+    tsniteTipTitle: 'Dica',
+    tsniteTipBody: 'Certifique-se de ter <code>"type": "module"</code> configurado no seu <code>package.json</code>.',
+    jsH2: 'JavaScript também funciona',
+    jsP: 'Nada aqui exige TypeScript em tempo de execução. Em JS puro, a mesma API:',
+    postH2: 'Um POST com body validado',
+    postP: 'Passe o objeto de opções de schema como <strong>último argumento</strong> da rota. Com Standard Schema (ex.: Zod), o body validado chega tipado ao handler:',
+    detailsPrefix: 'Detalhes em ',
+    detailsLink: 'Validação',
+    subpathsH2: 'Subpaths do pacote',
+    thImport: 'Import',
+    thContent: 'Conteúdo',
+    subpaths: [
+      '<code>hyperin()</code> — a aplicação (estende <code>http.Server</code>)',
+      'json, urlencoded, cors, security, compress, cookies, multipart, serveStatic, throttler, timeout',
+      '<code>createLogger</code> / <code>logger</code>',
+      'Geração do documento OpenAPI',
+      'UI Scalar da documentação',
+      'Hub WebSocket: <code>websockets(app)</code>, <code>app.ws()</code>, <code>app.broadcast()</code>',
+      'Tipos públicos (handlers, schemas, params…)'
+    ],
+    nextTitle: 'A seguir',
+    nextPrefix: 'Veja ',
+    nextLink: 'Rotas e roteamento',
+    nextSuffix: ' para parâmetros, <code>route()</code>, <code>mount()</code> e os códigos 404/405 automáticos.'
+  },
+  en: {
+    title: 'Getting started',
+    description: 'Install Hyperin and build your first Node.js server in TypeScript or JavaScript.',
+    h1: 'Getting started',
+    intro: 'Hyperin is a web microframework for Node.js with a familiar Express feel, a minimal core, and performance at its center: radix-tree routing, a <em>fast-path</em> for single handlers, and end-to-end inferred types.',
+    installH2: 'Installation',
+    installP: 'Requires <strong>Node.js ≥ 20.11.0</strong>. The package is ESM (<code>"type": "module"</code>) and ships with TypeScript types.',
+    helloH2: 'Hello World',
+    helloP: 'Handlers that return an object or array are automatically serialized as JSON; returning a <code>string</code> sends <code>text/plain</code>. Returning <code>undefined</code> writes nothing — use <code>response</code> in those cases.',
+    tsniteH2: 'Running TypeScript with tsnite',
+    tsniteP: 'To run your TypeScript files directly, we recommend <strong>tsnite</strong>:',
+    tsniteTipTitle: 'Tip',
+    tsniteTipBody: 'Make sure <code>"type": "module"</code> is set in your <code>package.json</code>.',
+    jsH2: 'JavaScript works too',
+    jsP: 'Nothing here requires TypeScript at runtime. In plain JS, it is the exact same API:',
+    postH2: 'A POST with a validated body',
+    postP: 'Pass the schema options object as the <strong>last argument</strong> of the route. With Standard Schema (e.g. Zod), the validated body arrives typed in the handler:',
+    detailsPrefix: 'See details in ',
+    detailsLink: 'Validation',
+    subpathsH2: 'Package subpaths',
+    thImport: 'Import',
+    thContent: 'Contents',
+    subpaths: [
+      '<code>hyperin()</code> — the application (extends <code>http.Server</code>)',
+      'json, urlencoded, cors, security, compress, cookies, multipart, serveStatic, throttler, timeout',
+      '<code>createLogger</code> / <code>logger</code>',
+      'OpenAPI document generation',
+      'Scalar documentation UI',
+      'WebSocket hub: <code>websockets(app)</code>, <code>app.ws()</code>, <code>app.broadcast()</code>',
+      'Public types (handlers, schemas, params…)'
+    ],
+    nextTitle: 'Next up',
+    nextPrefix: 'See ',
+    nextLink: 'Routes and routing',
+    nextSuffix: ' for parameters, <code>route()</code>, <code>mount()</code>, and automatic 404/405 responses.'
+  },
+  de: {
+    title: 'Erste Schritte',
+    description: 'Installieren Sie Hyperin und erstellen Sie Ihren ersten Node.js-Server in TypeScript oder JavaScript.',
+    h1: 'Erste Schritte',
+    intro: 'Hyperin ist ein Web-Microframework für Node.js mit vertrautem Express-Gefühl, minimalem Kern und Fokus auf Performance: Radix-Tree-Routing, ein <em>Fast-Path</em> für einzelne Handler und durchgängig abgeleitete Typen.',
+    installH2: 'Installation',
+    installP: 'Erfordert <strong>Node.js ≥ 20.11.0</strong>. Das Paket ist ESM (<code>"type": "module"</code>) und wird mit TypeScript-Typen ausgeliefert.',
+    helloH2: 'Hello World',
+    helloP: 'Handler, die ein Objekt oder Array zurückgeben, werden automatisch als JSON serialisiert; ein <code>string</code> sendet <code>text/plain</code>. <code>undefined</code> schreibt nichts — verwenden Sie in diesen Fällen <code>response</code>.',
+    tsniteH2: 'TypeScript mit tsnite ausführen',
+    tsniteP: 'Um TypeScript-Dateien direkt auszuführen, empfehlen wir <strong>tsnite</strong>:',
+    tsniteTipTitle: 'Tipp',
+    tsniteTipBody: 'Stellen Sie sicher, dass <code>"type": "module"</code> in Ihrer <code>package.json</code> gesetzt ist.',
+    jsH2: 'JavaScript funktioniert ebenfalls',
+    jsP: 'Nichts hier erfordert TypeScript zur Laufzeit. In reinem JS gilt dieselbe API:',
+    postH2: 'Ein POST mit validiertem Body',
+    postP: 'Übergeben Sie das Schema-Optionsobjekt als <strong>letztes Argument</strong> der Route. Mit Standard Schema (z. B. Zod) kommt der validierte Body typisiert im Handler an:',
+    detailsPrefix: 'Details unter ',
+    detailsLink: 'Validierung',
+    subpathsH2: 'Paket-Subpaths',
+    thImport: 'Import',
+    thContent: 'Inhalt',
+    subpaths: [
+      '<code>hyperin()</code> — die Anwendung (erweitert <code>http.Server</code>)',
+      'json, urlencoded, cors, security, compress, cookies, multipart, serveStatic, throttler, timeout',
+      '<code>createLogger</code> / <code>logger</code>',
+      'Erzeugung des OpenAPI-Dokuments',
+      'Scalar-Dokumentations-UI',
+      'WebSocket-Hub: <code>websockets(app)</code>, <code>app.ws()</code>, <code>app.broadcast()</code>',
+      'Öffentliche Typen (Handler, Schemas, Params…)'
+    ],
+    nextTitle: 'Weiter',
+    nextPrefix: 'Siehe ',
+    nextLink: 'Routen und Routing',
+    nextSuffix: ' für Parameter, <code>route()</code>, <code>mount()</code> und automatische 404/405-Antworten.'
+  },
+  fr: {
+    title: 'Premiers pas',
+    description: 'Installez Hyperin et créez votre premier serveur Node.js en TypeScript ou JavaScript.',
+    h1: 'Premiers pas',
+    intro: 'Hyperin est un microframework web pour Node.js familier à Express, au noyau minimal et axé sur la performance : routage radix-tree, <em>fast-path</em> pour les handlers uniques et types inférés de bout en bout.',
+    installH2: 'Installation',
+    installP: 'Requiert <strong>Node.js ≥ 20.11.0</strong>. Le paquet est ESM (<code>"type": "module"</code>) et inclut les types TypeScript.',
+    helloH2: 'Hello World',
+    helloP: 'Les handlers qui retournent un objet ou un tableau sont automatiquement sérialisés en JSON ; retourner une <code>string</code> envoie <code>text/plain</code>. Retourner <code>undefined</code> n\'écrit rien — utilisez <code>response</code> dans ce cas.',
+    tsniteH2: 'Exécuter TypeScript avec tsnite',
+    tsniteP: 'Pour exécuter vos fichiers TypeScript directement, nous recommandons <strong>tsnite</strong> :',
+    tsniteTipTitle: 'Astuce',
+    tsniteTipBody: 'Assurez-vous que <code>"type": "module"</code> est défini dans votre <code>package.json</code>.',
+    jsH2: 'JavaScript fonctionne aussi',
+    jsP: 'Rien ici n\'exige TypeScript à l\'exécution. En JS pur, c\'est exactement la même API :',
+    postH2: 'Un POST avec un body validé',
+    postP: 'Passez l\'objet d\'options de schéma en <strong>dernier argument</strong> de la route. Avec Standard Schema (ex. Zod), le body validé arrive typé dans le handler :',
+    detailsPrefix: 'Détails dans ',
+    detailsLink: 'Validation',
+    subpathsH2: 'Sous-chemins du paquet',
+    thImport: 'Import',
+    thContent: 'Contenu',
+    subpaths: [
+      '<code>hyperin()</code> — l\'application (étend <code>http.Server</code>)',
+      'json, urlencoded, cors, security, compress, cookies, multipart, serveStatic, throttler, timeout',
+      '<code>createLogger</code> / <code>logger</code>',
+      'Génération du document OpenAPI',
+      'Interface Scalar de documentation',
+      'Hub WebSocket : <code>websockets(app)</code>, <code>app.ws()</code>, <code>app.broadcast()</code>',
+      'Types publics (handlers, schemas, params…)'
+    ],
+    nextTitle: 'Ensuite',
+    nextPrefix: 'Voir ',
+    nextLink: 'Routes et routage',
+    nextSuffix: ' pour les paramètres, <code>route()</code>, <code>mount()</code> et les codes 404/405 automatiques.'
+  },
+  it: {
+    title: 'Per iniziare',
+    description: 'Installa Hyperin e crea il tuo primo server Node.js in TypeScript o JavaScript.',
+    h1: 'Per iniziare',
+    intro: 'Hyperin è un microframework web per Node.js familiare come Express, con nucleo minimale e focus sulle prestazioni: routing radix-tree, <em>fast-path</em> per handler singoli e tipi inferiti end-to-end.',
+    installH2: 'Installazione',
+    installP: 'Richiede <strong>Node.js ≥ 20.11.0</strong>. Il pacchetto è ESM (<code>"type": "module"</code>) e include i tipi TypeScript.',
+    helloH2: 'Hello World',
+    helloP: 'Gli handler che restituiscono un oggetto o un array vengono serializzati automaticamente in JSON; restituire una <code>string</code> invia <code>text/plain</code>. Restituire <code>undefined</code> non scrive nulla — usa <code>response</code> in questi casi.',
+    tsniteH2: 'Eseguire TypeScript con tsnite',
+    tsniteP: 'Per eseguire direttamente i file TypeScript, consigliamo <strong>tsnite</strong>:',
+    tsniteTipTitle: 'Suggerimento',
+    tsniteTipBody: 'Assicurati che <code>"type": "module"</code> sia impostato nel tuo <code>package.json</code>.',
+    jsH2: 'Funziona anche con JavaScript',
+    jsP: 'Nulla qui richiede TypeScript a runtime. In JS puro, la stessa API:',
+    postH2: 'Un POST con body validato',
+    postP: 'Passa l\'oggetto delle opzioni di schema come <strong>ultimo argomento</strong> della rotta. Con Standard Schema (es. Zod), il body validato arriva tipizzato nell\'handler:',
+    detailsPrefix: 'Dettagli in ',
+    detailsLink: 'Validazione',
+    subpathsH2: 'Subpath del pacchetto',
+    thImport: 'Import',
+    thContent: 'Contenuto',
+    subpaths: [
+      '<code>hyperin()</code> — l\'applicazione (estende <code>http.Server</code>)',
+      'json, urlencoded, cors, security, compress, cookies, multipart, serveStatic, throttler, timeout',
+      '<code>createLogger</code> / <code>logger</code>',
+      'Generazione del documento OpenAPI',
+      'UI Scalar della documentazione',
+      'Hub WebSocket: <code>websockets(app)</code>, <code>app.ws()</code>, <code>app.broadcast()</code>',
+      'Tipi pubblici (handler, schema, params…)'
+    ],
+    nextTitle: 'A seguire',
+    nextPrefix: 'Vedi ',
+    nextLink: 'Route e routing',
+    nextSuffix: ' per parametri, <code>route()</code>, <code>mount()</code> e le risposte 404/405 automatiche.'
+  },
+  ja: {
+    title: 'はじめに',
+    description: 'Hyperin をインストールして、TypeScript または JavaScript で最初の Node.js サーバーを作成しましょう。',
+    h1: 'はじめに',
+    intro: 'Hyperin は Express に近い使い心地、最小限のコア、パフォーマンス重視の Node.js 向け Web マイクロフレームワークです。radix-tree ルーティング、単一ハンドラー向けの <em>fast-path</em>、エンドツーエンドの型推論を備えています。',
+    installH2: 'インストール',
+    installP: '<strong>Node.js ≥ 20.11.0</strong> が必要です。パッケージは ESM（<code>"type": "module"</code>）で TypeScript 型定義を含みます。',
+    helloH2: 'Hello World',
+    helloP: 'オブジェクトや配列を返すハンドラーは自動的に JSON にシリアライズされます。<code>string</code> を返すと <code>text/plain</code> を送信します。<code>undefined</code> を返すと何も書き込みません — その場合は <code>response</code> を使ってください。',
+    tsniteH2: 'tsnite で TypeScript を実行',
+    tsniteP: 'TypeScript ファイルを直接実行するには <strong>tsnite</strong> をおすすめします：',
+    tsniteTipTitle: 'ヒント',
+    tsniteTipBody: '<code>package.json</code> に <code>"type": "module"</code> が設定されていることを確認してください。',
+    jsH2: 'JavaScript でも動作します',
+    jsP: '実行時に TypeScript は不要です。素の JS でも同じ API です：',
+    postH2: '検証済み body の POST',
+    postP: 'スキーマオプションオブジェクトをルートの<strong>最後の引数</strong>として渡します。Standard Schema（例：Zod）を使うと、検証済みの body が型付きでハンドラーに渡ります：',
+    detailsPrefix: '詳細は ',
+    detailsLink: 'バリデーション',
+    subpathsH2: 'パッケージのサブパス',
+    thImport: 'インポート',
+    thContent: '内容',
+    subpaths: [
+      '<code>hyperin()</code> — アプリケーション（<code>http.Server</code> を継承）',
+      'json, urlencoded, cors, security, compress, cookies, multipart, serveStatic, throttler, timeout',
+      '<code>createLogger</code> / <code>logger</code>',
+      'OpenAPI ドキュメント生成',
+      'Scalar ドキュメント UI',
+      'WebSocket ハブ：<code>websockets(app)</code>, <code>app.ws()</code>, <code>app.broadcast()</code>',
+      '公開型（handlers, schemas, params…）'
+    ],
+    nextTitle: '次のステップ',
+    nextPrefix: '',
+    nextLink: 'ルートとルーティング',
+    nextSuffix: ' でパラメーター、<code>route()</code>、<code>mount()</code>、自動 404/405 レスポンスを確認してください。'
+  },
+  ko: {
+    title: '시작하기',
+    description: 'Hyperin을 설치하고 TypeScript 또는 JavaScript로 첫 번째 Node.js 서버를 만들어 보세요.',
+    h1: '시작하기',
+    intro: 'Hyperin은 익숙한 Express 느낌, 최소한의 코어, 성능을 중심으로 한 Node.js 웹 마이크로프레임워크입니다. radix-tree 라우팅, 단일 핸들러용 <em>fast-path</em>, 엔드투엔드 타입 추론을 제공합니다.',
+    installH2: '설치',
+    installP: '<strong>Node.js ≥ 20.11.0</strong>이 필요합니다. 패키지는 ESM(<code>"type": "module"</code>)이며 TypeScript 타입을 포함합니다.',
+    helloH2: 'Hello World',
+    helloP: '객체나 배열을 반환하는 핸들러는 자동으로 JSON으로 직렬화됩니다. <code>string</code>을 반환하면 <code>text/plain</code>을 전송합니다. <code>undefined</code>를 반환하면 아무것도 쓰지 않으므로, 이 경우 <code>response</code>를 사용하세요.',
+    tsniteH2: 'tsnite로 TypeScript 실행하기',
+    tsniteP: 'TypeScript 파일을 직접 실행하려면 <strong>tsnite</strong> 사용을 권장합니다:',
+    tsniteTipTitle: '팁',
+    tsniteTipBody: '<code>package.json</code>에 <code>"type": "module"</code>이 설정되어 있는지 확인하세요.',
+    jsH2: 'JavaScript에서도 동작합니다',
+    jsP: '런타임에 TypeScript가 필요하지 않습니다. 순수 JS에서도 동일한 API입니다:',
+    postH2: '검증된 body가 있는 POST',
+    postP: '스키마 옵션 객체를 라우트의 <strong>마지막 인자</strong>로 전달하세요. Standard Schema(예: Zod)를 사용하면 검증된 body가 타입이 지정된 상태로 핸들러에 전달됩니다:',
+    detailsPrefix: '자세한 내용은 ',
+    detailsLink: '유효성 검사',
+    subpathsH2: '패키지 서브패스',
+    thImport: 'Import',
+    thContent: '내용',
+    subpaths: [
+      '<code>hyperin()</code> — 애플리케이션(<code>http.Server</code> 확장)',
+      'json, urlencoded, cors, security, compress, cookies, multipart, serveStatic, throttler, timeout',
+      '<code>createLogger</code> / <code>logger</code>',
+      'OpenAPI 문서 생성',
+      'Scalar 문서 UI',
+      'WebSocket 허브: <code>websockets(app)</code>, <code>app.ws()</code>, <code>app.broadcast()</code>',
+      '공개 타입(handlers, schemas, params…)'
+    ],
+    nextTitle: '다음',
+    nextPrefix: '',
+    nextLink: '라우트와 라우팅',
+    nextSuffix: '에서 파라미터, <code>route()</code>, <code>mount()</code> 및 자동 404/405 응답을 확인하세요.'
+  },
+  ru: {
+    title: 'Начало работы',
+    description: 'Установите Hyperin и создайте свой первый сервер Node.js на TypeScript или JavaScript.',
+    h1: 'Начало работы',
+    intro: 'Hyperin — веб-микрофреймворк для Node.js со знакомым стилем Express, минимальным ядром и фокусом на производительность: маршрутизация radix-tree, <em>fast-path</em> для одиночных обработчиков и сквозной вывод типов.',
+    installH2: 'Установка',
+    installP: 'Требуется <strong>Node.js ≥ 20.11.0</strong>. Пакет использует ESM (<code>"type": "module"</code>) и поставляется с типами TypeScript.',
+    helloH2: 'Hello World',
+    helloP: 'Обработчики, возвращающие объект или массив, автоматически сериализуются в JSON; возврат <code>string</code> отправляет <code>text/plain</code>. Возврат <code>undefined</code> ничего не записывает — используйте <code>response</code> в этих случаях.',
+    tsniteH2: 'Запуск TypeScript с tsnite',
+    tsniteP: 'Для прямого запуска TypeScript-файлов рекомендуем <strong>tsnite</strong>:',
+    tsniteTipTitle: 'Совет',
+    tsniteTipBody: 'Убедитесь, что в вашем <code>package.json</code> указано <code>"type": "module"</code>.',
+    jsH2: 'JavaScript тоже работает',
+    jsP: 'В рантайме TypeScript не требуется. В чистом JS тот же самый API:',
+    postH2: 'POST с валидированным body',
+    postP: 'Передайте объект опций схемы <strong>последним аргументом</strong> маршрута. Со Standard Schema (например, Zod) валидированное тело приходит в обработчик типизированным:',
+    detailsPrefix: 'Подробнее в разделе ',
+    detailsLink: 'Валидация',
+    subpathsH2: 'Подпути пакета',
+    thImport: 'Импорт',
+    thContent: 'Содержимое',
+    subpaths: [
+      '<code>hyperin()</code> — приложение (расширяет <code>http.Server</code>)',
+      'json, urlencoded, cors, security, compress, cookies, multipart, serveStatic, throttler, timeout',
+      '<code>createLogger</code> / <code>logger</code>',
+      'Генерация документа OpenAPI',
+      'UI документации Scalar',
+      'Хаб WebSocket: <code>websockets(app)</code>, <code>app.ws()</code>, <code>app.broadcast()</code>',
+      'Публичные типы (handlers, schemas, params…)'
+    ],
+    nextTitle: 'Далее',
+    nextPrefix: 'См. ',
+    nextLink: 'Маршруты и маршрутизация',
+    nextSuffix: ' — параметры, <code>route()</code>, <code>mount()</code> и автоматические ответы 404/405.'
+  },
+  zh: {
+    title: '快速开始',
+    description: '安装 Hyperin 并用 TypeScript 或 JavaScript 创建你的第一个 Node.js 服务器。',
+    h1: '快速开始',
+    intro: 'Hyperin 是一个拥有熟悉 Express 体验、极简内核并专注性能的 Node.js Web 微框架：radix-tree 路由、单处理器 <em>fast-path</em> 以及端到端类型推断。',
+    installH2: '安装',
+    installP: '需要 <strong>Node.js ≥ 20.11.0</strong>。该包为 ESM（<code>"type": "module"</code>）并附带 TypeScript 类型定义。',
+    helloH2: 'Hello World',
+    helloP: '返回对象或数组的处理器会自动序列化为 JSON；返回 <code>string</code> 会发送 <code>text/plain</code>。返回 <code>undefined</code> 不会写入任何内容 —— 此时请使用 <code>response</code>。',
+    tsniteH2: '使用 tsnite 运行 TypeScript',
+    tsniteP: '如需直接运行 TypeScript 文件，推荐使用 <strong>tsnite</strong>：',
+    tsniteTipTitle: '提示',
+    tsniteTipBody: '请确保在 <code>package.json</code> 中设置了 <code>"type": "module"</code>。',
+    jsH2: '同样支持 JavaScript',
+    jsP: '运行时不要求 TypeScript。在纯 JS 中是完全相同的 API：',
+    postH2: '带 body 验证的 POST',
+    postP: '将模式选项对象作为路由的<strong>最后一个参数</strong>传入。使用 Standard Schema（如 Zod），验证后的 body 会带类型传入处理器：',
+    detailsPrefix: '详情见 ',
+    detailsLink: '验证',
+    subpathsH2: '包子路径',
+    thImport: '导入',
+    thContent: '内容',
+    subpaths: [
+      '<code>hyperin()</code> — 应用实例（继承 <code>http.Server</code>）',
+      'json, urlencoded, cors, security, compress, cookies, multipart, serveStatic, throttler, timeout',
+      '<code>createLogger</code> / <code>logger</code>',
+      'OpenAPI 文档生成',
+      'Scalar 文档界面',
+      'WebSocket 中心：<code>websockets(app)</code>, <code>app.ws()</code>, <code>app.broadcast()</code>',
+      '公共类型（handlers, schemas, params…）'
+    ],
+    nextTitle: '接下来',
+    nextPrefix: '查看 ',
+    nextLink: '路由与路由匹配',
+    nextSuffix: ' 了解参数、<code>route()</code>、<code>mount()</code> 以及自动 404/405 响应。'
+  }
+}

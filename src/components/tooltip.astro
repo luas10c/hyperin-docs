@@ -1,0 +1,136 @@
+---
+interface Props {
+  label: string
+  /** Ícone SVG como string (raw). Omitido quando o trigger vem do slot. */
+  icon?: string
+  iconClass?: string
+  /** Chave em src/locales/*.json para traduzir a bubble (data-i18n). */
+  i18nKey?: string
+}
+
+const {
+  label,
+  icon,
+  iconClass = 'h-8 w-8 [&_svg]:h-8 [&_svg]:w-8',
+  i18nKey
+} = Astro.props as Props
+
+const hasSlot = Astro.slots.has('default')
+const triggerClasses =
+  'group inline-flex h-12 w-12 items-center justify-center rounded-md bg-transparent text-stack-chip-fg transition duration-200 hover:bg-stack-chip-bg-hover hover:text-stack-chip-fg-hover focus-visible:bg-stack-chip-bg-hover focus-visible:text-stack-chip-fg-hover focus-visible:outline-none'
+---
+
+<div class="relative inline-flex" data-tooltip-root>
+  {
+    hasSlot ? (
+      <slot />
+    ) : (
+      <button type="button" aria-label={label} class={triggerClasses} data-tooltip-trigger>
+        <span class:list={[iconClass, '[&_svg]:fill-current [&_svg]:stroke-current']} set:html={icon} />
+      </button>
+    )
+  }
+
+  <!--
+    A bubble é movida para o <body> via portal no script abaixo
+    (position: fixed), para não ser cortada por ancestrais com
+    overflow-hidden (ex.: figure do CodeBlock).
+  -->
+  <div
+    role="tooltip"
+    class="pointer-events-none fixed top-0 left-0 z-50 rounded-md border border-tooltip-border bg-tooltip-bg px-2.5 py-1.5 font-mono text-[10px] tracking-[0.04em] whitespace-nowrap text-tooltip-fg opacity-0 shadow-[0_14px_40px_rgba(0,0,0,0.22)] backdrop-blur-md"
+    data-tooltip-bubble
+    data-i18n={i18nKey}>
+    {label}
+  </div>
+</div>
+
+<script>
+  import { animate } from 'motion'
+
+  const roots = Array.from(document.querySelectorAll('[data-tooltip-root]'))
+
+  roots.forEach((root, index) => {
+    if (!(root instanceof HTMLElement)) return
+    if (root.dataset.tooltipReady === 'true') return
+
+    const bubble = root.querySelector('[data-tooltip-bubble]')
+    if (!(bubble instanceof HTMLElement)) return
+
+    // Portal: bubble sai do trigger e vai para o fim do <body>,
+    // associada à raiz por data-tooltip-id / data-tooltip-bubble-for.
+    const tooltipId = String(index)
+    root.dataset.tooltipId = tooltipId
+    bubble.dataset.tooltipBubbleFor = tooltipId
+    document.body.appendChild(bubble)
+
+    let animation: ReturnType<typeof animate> | undefined
+    let visible = false
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches
+
+    const positionBubble = () => {
+      const rect = root.getBoundingClientRect()
+      const bubbleRect = bubble.getBoundingClientRect()
+      const left = rect.left + rect.width / 2 - bubbleRect.width / 2
+      const top = rect.bottom + 8
+      bubble.style.left = `${left}px`
+      bubble.style.top = `${top}px`
+    }
+
+    const show = () => {
+      visible = true
+      positionBubble()
+
+      if (prefersReducedMotion) {
+        bubble.style.opacity = '1'
+        bubble.style.filter = 'blur(0px)'
+        return
+      }
+
+      animation?.stop()
+      animation = animate(
+        bubble,
+        { opacity: 1, filter: 'blur(0px)' },
+        { duration: 0.18, ease: [0.22, 1, 0.36, 1] }
+      )
+    }
+
+    const hide = () => {
+      visible = false
+
+      if (prefersReducedMotion) {
+        bubble.style.opacity = '0'
+        bubble.style.filter = 'blur(4px)'
+        return
+      }
+
+      animation?.stop()
+      animation = animate(
+        bubble,
+        { opacity: 0, filter: 'blur(4px)' },
+        { duration: 0.14, ease: 'easeOut' }
+      )
+    }
+
+    bubble.style.filter = 'blur(4px)'
+
+    // Listeners na raiz: funcionam tanto com o botão padrão (icon)
+    // quanto com um trigger customizado via slot (botões, links...).
+    root.addEventListener('mouseenter', show)
+    root.addEventListener('mouseleave', hide)
+    root.addEventListener('focusin', show)
+    root.addEventListener('focusout', hide)
+
+    // Reposiciona enquanto visível (scroll pode vir de um container
+    // interno — daí o capture — e não só da janela).
+    const reposition = () => {
+      if (visible) positionBubble()
+    }
+    window.addEventListener('scroll', reposition, true)
+    window.addEventListener('resize', reposition)
+
+    root.dataset.tooltipReady = 'true'
+  })
+</script>

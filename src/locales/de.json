@@ -1,0 +1,126 @@
+{
+  "meta": {
+    "title": "Hyperin — Schnelles Microframework für Node.js",
+    "description": "Schnelles, minimalistisches Web-Microframework für Node.js mit Radix-Tree-Routing, durchgängigem TypeScript, Standard-Schema-Validierung, OpenAPI + Scalar und WebSockets.",
+    "ogImageAlt": "Hyperin — schnelles Microframework für Node.js"
+  },
+  "aria": {
+    "home": "Hyperin — Startseite",
+    "mainNav": "Hauptnavigation",
+    "docsNav": "Dokumentation",
+    "pagination": "Zurück und weiter"
+  },
+  "nav": {
+    "guide": "Anleitung",
+    "reference": "API-Referenz",
+    "start": "Loslegen"
+  },
+  "hero": {
+    "titleLine1": "Das",
+    "titlePrefix": "",
+    "titleHighlight": "schnellste",
+    "titleLine3": "Microframework für Node.js.",
+    "subtitle": "Vertrautes Express-Gefühl, minimaler Kern und Performance im Mittelpunkt — vom Radix-Tree-Routing bis zum Handler-Fast-Path.",
+    "ctaDocs": "Dokumentation lesen",
+    "ctaGithub": "Auf GitHub ansehen ↗"
+  },
+  "sections": {
+    "featuresTitle": "Alles, was Sie erwarten. Fast nichts Überflüssiges.",
+    "docsTitle": "Dokumentation",
+    "docsStart": "Mit der Anleitung beginnen →"
+  },
+  "features": {
+    "radix": {
+      "title": "Radix-Tree-Routing",
+      "text": "Radix-Baum mit Fast-Path für einzelne Handler: minimaler Dispatch pro Anfrage, keine unnötigen Schichten."
+    },
+    "typescript": {
+      "title": "Echtes TypeScript",
+      "text": "Routenparameter, Query, Body und Dateien werden aus den Typen abgeleitet — verkettete Handler verfeinern den Request bei jedem Schritt."
+    },
+    "validation": {
+      "title": "Standard-Schema-Validierung",
+      "text": "Zod, Valibot, Yup, ArkType, Joi, Effect Schema… jede Standard-Schema-Bibliothek direkt in den Routenoptionen."
+    },
+    "middleware": {
+      "title": "Eingebaute Middleware",
+      "text": "JSON, urlencoded, CORS, Sicherheit (CSP/HSTS), Komprimierung, signierte Cookies, Multipart, statische Dateien, Throttler und Timeout."
+    },
+    "openapi": {
+      "title": "OpenAPI + Scalar",
+      "text": "Generieren Sie das OpenAPI-Dokument aus Ihren Routen und stellen Sie die interaktive Scalar-UI unter /docs mit einem Import bereit."
+    },
+    "websockets": {
+      "title": "WebSockets, Logger und Graceful Shutdown",
+      "text": "WebSocket-Hub mit Broadcast, strukturierter Logger mit asynchronen Transports und sauberes Herunterfahren bei SIGTERM/SIGINT."
+    }
+  },
+  "search": {
+    "placeholder": "Dokumentation durchsuchen…  ( / )",
+    "aria": "Dokumentation durchsuchen",
+    "empty": "Nichts gefunden.",
+    "navigate": "Navigieren",
+    "select": "Öffnen",
+    "close": "Schließen"
+  },
+  "groups": {
+    "guide": "Anleitung",
+    "resources": "Eingebaute Ressourcen",
+    "production": "Produktion & Referenz"
+  },
+  "docs": {
+    "comecando": "Erste Schritte",
+    "rotas": "Routen und Routing",
+    "middleware": "Middleware",
+    "requestResponse": "Request und Response",
+    "validacao": "Validierung",
+    "middlewares": "Eingebaute Middleware",
+    "openapi": "OpenAPI und Scalar",
+    "websockets": "WebSockets",
+    "logger": "Logger",
+    "producao": "Produktion",
+    "api": "API-Referenz"
+  },
+  "docDescriptions": {
+    "comecando": "Installation, Hello World und Ihr erster Server",
+    "rotas": "Radix-Tree, Parameter, route(), mount() und HTTP-Methoden",
+    "middleware": "Pipeline, next(), Pfad-Geltungsbereich und Fehlerbehandlung",
+    "requestResponse": "params, query, body, cookies, json(), status() und mehr",
+    "validacao": "Routen-Schemas und Standard Schema (Zod, Valibot, Yup…)",
+    "middlewares": "JSON, CORS, Sicherheit, Komprimierung, Multipart, Statik, Throttler und Timeout",
+    "openapi": "Aus Routen generiertes OpenAPI-Dokument und Scalar-UI unter /docs",
+    "websockets": "ws()-Routen, broadcast() und gezieltes Senden",
+    "logger": "Strukturierte Logs, Level, Metadaten und asynchrone Transports",
+    "producao": "trust proxy, sauberes Herunterfahren und Best Practices",
+    "api": "Alle Methoden von app, request, response und Paket-Subpaths"
+  },
+  "footer": {
+    "madeFor": "Gemacht für Node.js",
+    "support": "Projekt unterstützen"
+  },
+  "support": {
+    "title": "Hyperin unterstützen",
+    "description": "Hyperin wird unabhängig von einem einzelnen Entwickler in der Freizeit gepflegt. Wenn dir das Projekt geholfen hat, spendiere gerne einen Kaffee.",
+    "cta": "Buy Me a Coffee"
+  },
+  "theme": {
+    "light": "Helles Design",
+    "dark": "Dunkles Design",
+    "system": "System-Design"
+  },
+  "code": {
+    "copy": "Kopieren",
+    "copied": "Kopiert!"
+  },
+  "notFound": {
+    "metaTitle": "404 — Seite nicht gefunden",
+    "title": "Diese Route existiert nicht.",
+    "description": "Wie eine gute 404-Antwort von Hyperin — aber hier können Sie zur Dokumentation zurückkehren.",
+    "home": "Startseite",
+    "guide": "Zur Anleitung"
+  },
+  "pagination": {
+    "prev": "← Zurück",
+    "next": "Weiter →"
+  }
+}

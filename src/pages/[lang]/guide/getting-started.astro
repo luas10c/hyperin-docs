@@ -1,0 +1,95 @@
+---
+import DocsLayout from '#/layouts/docs.astro'
+import CodeBlock from '#/components/code-block.astro'
+import Callout from '#/components/callout.astro'
+import { gettingStartedCopy } from '#/data/doc-i18n/getting-started'
+import { getLocaleFromPath, localePath } from '#/utils/i18n'
+export { localeStaticPaths as getStaticPaths } from '#/utils/i18n'
+
+const lang = getLocaleFromPath(Astro.url.pathname)
+const c = gettingStartedCopy[lang]
+---
+
+<DocsLayout title={c.title} description={c.description}>
+  <h1>{c.h1}</h1>
+  <p set:html={c.intro} />
+
+  <h2>{c.installH2}</h2>
+  <p set:html={c.installP} />
+  <CodeBlock title="terminal" lang="bash" code={`npm install hyperin`} />
+
+  <h2>{c.helloH2}</h2>
+  <CodeBlock title="server.ts" code={`import { hyperin } from 'hyperin'
+import { json } from 'hyperin/middleware'
+
+const app = hyperin()
+
+app.use(json())
+
+app.get('/', () => ({ message: 'Hello World' }))
+
+app.listen(3000, () => {
+  console.log('Server running at http://localhost:3000')
+})`} />
+  <p set:html={c.helloP} />
+  <CodeBlock title="terminal" lang="bash" code={`curl http://localhost:3000/\n# {"message":"Hello World"}`} />
+
+  <h2>{c.tsniteH2}</h2>
+  <p set:html={c.tsniteP} />
+  <CodeBlock title="terminal" lang="bash" code={`npx tsnite watch server.ts`} />
+  <Callout kind="info" title={c.tsniteTipTitle}>
+    <Fragment set:html={c.tsniteTipBody} />
+  </Callout>
+
+  <h2>{c.jsH2}</h2>
+  <p>{c.jsP}</p>
+  <CodeBlock title="server.mjs" code={`import { hyperin } from 'hyperin'
+
+const app = hyperin()
+
+app.get('/hello/:name', ({ request }) => ({
+  hello: request.params.name
+}))
+
+app.listen(3000)`} />
+
+  <h2>{c.postH2}</h2>
+  <p set:html={c.postP} />
+  <CodeBlock title="server.ts" code={`import { hyperin } from 'hyperin'
+import { json } from 'hyperin/middleware'
+import { z } from 'zod'
+
+const app = hyperin()
+app.use(json())
+
+app.post('/login', ({ request, response }) => {
+  response.status(201)
+  return { email: request.body.email }
+}, {
+  body: z.object({
+    email: z.email(),
+    password: z.string().min(6)
+  })
+})
+
+app.listen(3000)`} />
+  <p>{c.detailsPrefix}<a href={localePath('/guide/validation', lang)}>{c.detailsLink}</a>.</p>
+
+  <h2>{c.subpathsH2}</h2>
+  <table>
+    <thead><tr><th>{c.thImport}</th><th>{c.thContent}</th></tr></thead>
+    <tbody>
+      <tr><td><code>hyperin</code></td><td set:html={c.subpaths[0]} /></tr>
+      <tr><td><code>hyperin/middleware</code></td><td set:html={c.subpaths[1]} /></tr>
+      <tr><td><code>hyperin/logger</code></td><td set:html={c.subpaths[2]} /></tr>
+      <tr><td><code>hyperin/openapi</code></td><td set:html={c.subpaths[3]} /></tr>
+      <tr><td><code>hyperin/scalar</code></td><td set:html={c.subpaths[4]} /></tr>
+      <tr><td><code>hyperin/websockets</code></td><td set:html={c.subpaths[5]} /></tr>
+      <tr><td><code>hyperin/types</code></td><td set:html={c.subpaths[6]} /></tr>
+    </tbody>
+  </table>
+
+  <Callout title={c.nextTitle}>
+    {c.nextPrefix}<a href={localePath('/guide/routing', lang)}>{c.nextLink}</a><Fragment set:html={c.nextSuffix} />
+  </Callout>
+</DocsLayout>

@@ -1,0 +1,234 @@
+---
+/**
+ * Popover (inspirado no Dialog/Popover do petit-amour):
+ * presença animada com Motion, conteúdo em portal no <body> e
+ * posicionamento fixed calculado a partir do trigger.
+ *
+ * Uso:
+ *   <Popover align="end">
+ *     <button slot="trigger">Abrir</button>          (slot trigger)
+ *     <p>Conteúdo</p>
+ *     <button data-popover-close>Fechar</button>     (fecha ao clicar)
+ *   </Popover>
+ *
+ * Props: side ('top'|'bottom'), align ('start'|'center'|'end'),
+ * sideOffset (px), defaultOpen, asChild (slot trigger é o próprio
+ * botão), triggerClass, class (painel), ariaLabel.
+ */
+import Slot from '#/components/slot.astro'
+import { cn } from '#/utils/cn'
+
+const {
+  side = 'bottom',
+  align = 'center',
+  sideOffset = 8,
+  defaultOpen = false,
+  asChild = false,
+  triggerClass,
+  class: className,
+  ariaLabel
+} = Astro.props as {
+  side?: 'top' | 'bottom'
+  align?: 'start' | 'center' | 'end'
+  sideOffset?: number
+  defaultOpen?: boolean
+  asChild?: boolean
+  triggerClass?: string
+  class?: string
+  ariaLabel?: string
+}
+
+const uid = Math.random().toString(36).slice(2, 10)
+const triggerId = `popover-trigger-${uid}`
+const contentId = `popover-content-${uid}`
+---
+
+<div
+  data-popover-root
+  data-popover-side={side}
+  data-popover-align={align}
+  data-popover-side-offset={sideOffset}
+  data-popover-default-open={String(defaultOpen)}>
+  {
+    asChild ? (
+      <Slot
+        id={triggerId}
+        data-popover-trigger={contentId}
+        aria-expanded={defaultOpen}
+        aria-haspopup="dialog"
+        class={triggerClass}>
+        <slot name="trigger" />
+      </Slot>
+    ) : (
+      <button
+        type="button"
+        id={triggerId}
+        data-popover-trigger={contentId}
+        aria-expanded={defaultOpen}
+        aria-haspopup="dialog"
+        class={triggerClass}>
+        <slot name="trigger" />
+      </button>
+    )
+  }
+
+  <div
+    role="dialog"
+    id={contentId}
+    aria-label={ariaLabel}
+    data-popover-content
+    style={defaultOpen ? '' : 'display:none'}
+    class={cn(
+      'fixed z-50 origin-top rounded-2xl border border-border-2 bg-page-bg p-4 text-page-fg shadow-xl',
+      side === 'top' && 'origin-bottom',
+      className
+    )}>
+    <slot />
+  </div>
+</div>
+
+<script>
+  import { animate } from 'motion'
+
+  for (const root of document.querySelectorAll('[data-popover-root]')) {
+    if (!(root instanceof HTMLElement)) continue
+    if (root.dataset.popoverReady === 'true') continue
+
+    const trigger = root.querySelector('[data-popover-trigger]')
+    const content = root.querySelector('[data-popover-content]')
+
+    if (!(trigger instanceof HTMLElement) || !(content instanceof HTMLElement)) continue
+
+    const side = root.dataset.popoverSide === 'top' ? 'top' : 'bottom'
+    const align =
+      root.dataset.popoverAlign === 'start' || root.dataset.popoverAlign === 'end'
+        ? root.dataset.popoverAlign
+        : 'center'
+    const sideOffset = Number(root.dataset.popoverSideOffset ?? 8)
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches
+
+    // Portal: o painel sai da raiz e vai para o fim do <body>,
+    // para não ser cortado por ancestrais com overflow hidden.
+    document.body.appendChild(content)
+
+    let open = false
+
+    const position = () => {
+      const triggerRect = trigger.getBoundingClientRect()
+      const contentWidth = content.offsetWidth
+      const contentHeight = content.offsetHeight
+      const margin = 8
+
+      let left = triggerRect.left
+      if (align === 'center') {
+        left = triggerRect.left + triggerRect.width / 2 - contentWidth / 2
+      } else if (align === 'end') {
+        left = triggerRect.right - contentWidth
+      }
+
+      left = Math.min(
+        Math.max(left, margin),
+        Math.max(window.innerWidth - contentWidth - margin, margin)
+      )
+
+      let top =
+        side === 'bottom'
+          ? triggerRect.bottom + sideOffset
+          : triggerRect.top - contentHeight - sideOffset
+
+      top = Math.max(top, margin)
+      if (side === 'bottom') {
+        top = Math.min(top, Math.max(window.innerHeight - contentHeight - margin, margin))
+      }
+
+      content.style.left = `${left}px`
+      content.style.top = `${top}px`
+    }
+
+    const show = async () => {
+      open = true
+      trigger.setAttribute('aria-expanded', 'true')
+      content.style.display = 'block'
+      content.style.visibility = 'hidden'
+      position()
+      content.style.visibility = 'visible'
+
+      if (prefersReducedMotion) {
+        content.style.opacity = '1'
+        content.style.transform = 'scale(1)'
+        return
+      }
+
+      await animate(
+        content,
+        { opacity: 1, scale: 1 },
+        { duration: 0.2, ease: 'easeOut' }
+      )
+    }
+
+    const hide = async () => {
+      open = false
+      trigger.setAttribute('aria-expanded', 'false')
+
+      if (prefersReducedMotion) {
+        content.style.display = 'none'
+        return
+      }
+
+      await animate(
+        content,
+        { opacity: 0, scale: 0.95 },
+        { duration: 0.2, ease: 'easeOut' }
+      )
+      if (!open) content.style.display = 'none'
+    }
+
+    // Estado inicial da animação de entrada (presence).
+    if (!prefersReducedMotion) {
+      content.style.opacity = '0'
+      content.style.transform = 'scale(0.95)'
+    }
+
+    trigger.addEventListener('click', () => {
+      if (open) {
+        void hide()
+      } else {
+        void show()
+      }
+    })
+
+    for (const closer of content.querySelectorAll('[data-popover-close]')) {
+      closer.addEventListener('click', () => void hide())
+    }
+
+    const handlePointerDown = (event: PointerEvent) => {
+      if (!open) return
+      const target = event.target as Node
+      if (content.contains(target) || trigger.contains(target)) return
+      void hide()
+    }
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (!open || event.key !== 'Escape') return
+      void hide()
+      trigger.focus()
+    }
+
+    const handleReposition = () => {
+      if (open) position()
+    }
+
+    document.addEventListener('pointerdown', handlePointerDown)
+    document.addEventListener('keydown', handleKeyDown)
+    window.addEventListener('resize', handleReposition)
+    window.addEventListener('scroll', handleReposition, true)
+
+    if (root.dataset.popoverDefaultOpen === 'true') {
+      void show()
+    }
+
+    root.dataset.popoverReady = 'true'
+  }
+</script>

@@ -1,0 +1,243 @@
+---
+/**
+ * Dialog (inspirado no Dialog do petit-amour):
+ * presença animada com Motion (overlay fade + painel scale),
+ * conteúdo em portal no <body>, Esc/clique-fora fecham e o
+ * scroll do corpo/container é travado enquanto aberto.
+ *
+ * Uso:
+ *   <Dialog>
+ *     <button slot="trigger">Abrir</button>
+ *     <h2 slot="title">Título</h2>
+ *     <p slot="description">Descrição opcional</p>
+ *     <p>Corpo do dialog…</p>
+ *     <button data-dialog-close>Fechar</button>
+ *   </Dialog>
+ *
+ * Props: defaultOpen, asChild (slot trigger é o próprio botão),
+ * triggerClass, class (painel), ariaLabel, showCloseButton.
+ */
+import Slot from '#/components/slot.astro'
+import { cn } from '#/utils/cn'
+
+const {
+  defaultOpen = false,
+  asChild = false,
+  triggerClass,
+  class: className,
+  ariaLabel,
+  showCloseButton = true
+} = Astro.props as {
+  defaultOpen?: boolean
+  asChild?: boolean
+  triggerClass?: string
+  class?: string
+  ariaLabel?: string
+  showCloseButton?: boolean
+}
+
+const uid = Math.random().toString(36).slice(2, 10)
+const triggerId = `dialog-trigger-${uid}`
+const titleId = `dialog-title-${uid}`
+const hasTitle = Astro.slots.has('title')
+---
+
+<div data-dialog-root data-dialog-default-open={String(defaultOpen)}>
+  {
+    asChild ? (
+      <Slot
+        id={triggerId}
+        data-dialog-trigger
+        aria-haspopup="dialog"
+        aria-expanded={defaultOpen}
+        class={triggerClass}>
+        <slot name="trigger" />
+      </Slot>
+    ) : (
+      <button
+        type="button"
+        id={triggerId}
+        data-dialog-trigger
+        aria-haspopup="dialog"
+        aria-expanded={defaultOpen}
+        class={triggerClass}>
+        <slot name="trigger" />
+      </button>
+    )
+  }
+
+  <div
+    data-dialog-overlay
+    style={defaultOpen ? '' : 'display:none'}
+    class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby={hasTitle ? titleId : undefined}
+      aria-label={hasTitle ? undefined : ariaLabel}
+      tabindex="-1"
+      data-dialog-content
+      class={cn(
+        'relative max-h-[90svh] w-full max-w-xl overflow-y-auto rounded-2xl border border-border-2 bg-page-bg p-6 text-page-fg shadow-2xl focus:outline-none',
+        className
+      )}>
+      {showCloseButton && (
+        <button
+          type="button"
+          data-dialog-close
+          aria-label="Fechar"
+          class="absolute top-4 right-4 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-border-2 bg-stack-chip-bg text-muted-3 transition hover:text-page-fg focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+            class="h-5 w-5">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      )}
+      {hasTitle && (
+        <h2 id={titleId} data-dialog-title class="pr-10 text-lg font-semibold">
+          <slot name="title" />
+        </h2>
+      )}
+      {Astro.slots.has('description') && (
+        <div data-dialog-description class="mt-1 text-sm text-muted-3">
+          <slot name="description" />
+        </div>
+      )}
+      <slot />
+    </div>
+  </div>
+</div>
+
+<script>
+  import { animate } from 'motion'
+
+  for (const root of document.querySelectorAll('[data-dialog-root]')) {
+    if (!(root instanceof HTMLElement)) continue
+    if (root.dataset.dialogReady === 'true') continue
+
+    const trigger = root.querySelector('[data-dialog-trigger]')
+    const overlay = root.querySelector('[data-dialog-overlay]')
+    const panel = root.querySelector('[data-dialog-content]')
+
+    if (
+      !(trigger instanceof HTMLElement) ||
+      !(overlay instanceof HTMLElement) ||
+      !(panel instanceof HTMLElement)
+    ) {
+      continue
+    }
+
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches
+
+    // Portal: overlay sai da raiz e vai para o fim do <body>.
+    document.body.appendChild(overlay)
+
+    let open = false
+    let previousOverflows: Array<{ el: HTMLElement, value: string }> = []
+
+    const lockScroll = () => {
+      const targets = [
+        document.body,
+        ...document.querySelectorAll<HTMLElement>('[data-scrollable]')
+      ]
+
+      previousOverflows = targets.map((el) => ({ el, value: el.style.overflow }))
+      for (const { el } of previousOverflows) {
+        el.style.overflow = 'hidden'
+      }
+    }
+
+    const unlockScroll = () => {
+      for (const { el, value } of previousOverflows) {
+        el.style.overflow = value
+      }
+      previousOverflows = []
+    }
+
+    const show = async () => {
+      open = true
+      trigger.setAttribute('aria-expanded', 'true')
+      overlay.style.display = 'flex'
+      lockScroll()
+      panel.focus({ preventScroll: true })
+
+      if (prefersReducedMotion) {
+        overlay.style.opacity = '1'
+        panel.style.opacity = '1'
+        panel.style.transform = 'scale(1)'
+        return
+      }
+
+      await Promise.all([
+        animate(overlay, { opacity: 1 }, { duration: 0.25, ease: 'easeOut' }),
+        animate(
+          panel,
+          { opacity: 1, scale: 1 },
+          { duration: 0.3, ease: 'easeOut' }
+        )
+      ])
+    }
+
+    const hide = async () => {
+      open = false
+      trigger.setAttribute('aria-expanded', 'false')
+
+      if (prefersReducedMotion) {
+        overlay.style.display = 'none'
+        unlockScroll()
+        trigger.focus()
+        return
+      }
+
+      await Promise.all([
+        animate(overlay, { opacity: 0 }, { duration: 0.25, ease: 'easeOut' }),
+        animate(
+          panel,
+          { opacity: 0, scale: 0.96 },
+          { duration: 0.3, ease: 'easeOut' }
+        )
+      ])
+      if (!open) {
+        overlay.style.display = 'none'
+        unlockScroll()
+        trigger.focus()
+      }
+    }
+
+    if (!prefersReducedMotion) {
+      overlay.style.opacity = '0'
+      panel.style.opacity = '0'
+      panel.style.transform = 'scale(0.96)'
+    }
+
+    trigger.addEventListener('click', () => void show())
+
+    // Botão de fechar padrão + qualquer [data-dialog-close] do conteúdo.
+    for (const closer of overlay.querySelectorAll('[data-dialog-close]')) {
+      closer.addEventListener('click', () => void hide())
+    }
+
+    overlay.addEventListener('click', (event) => {
+      if (event.target === overlay) void hide()
+    })
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (open && event.key === 'Escape') void hide()
+    }
+    document.addEventListener('keydown', handleKeyDown)
+
+    if (root.dataset.dialogDefaultOpen === 'true') {
+      void show()
+    }
+
+    root.dataset.dialogReady = 'true'
+  }
+</script>

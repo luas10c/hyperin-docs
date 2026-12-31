@@ -1,0 +1,74 @@
+---
+import DocsLayout from '#/layouts/docs.astro'
+import CodeBlock from '#/components/code-block.astro'
+import Callout from '#/components/callout.astro'
+import { routingCopy } from '#/data/doc-i18n/routing'
+import { getLocaleFromPath } from '#/utils/i18n'
+export { localeStaticPaths as getStaticPaths } from '#/utils/i18n'
+
+const lang = getLocaleFromPath(Astro.url.pathname)
+const c = routingCopy[lang]
+---
+
+<DocsLayout title={c.title} description={c.description}>
+  <h1>{c.h1}</h1>
+  <p set:html={c.intro} />
+
+  <h2>{c.httpH2}</h2>
+  <p set:html={c.httpP} />
+  <CodeBlock code={`app.get('/users', listUsers)
+app.post('/users', createUser, { body: createUserSchema })
+app.all('/health', () => ({ status: 'ok' }))`} />
+
+  <h2>{c.paramsH2}</h2>
+  <p set:html={c.paramsP} />
+  <CodeBlock code={`app.get('/users/:id/posts/:postId', ({ request }) => {
+  // request.params.id: string · request.params.postId: string
+  return { id: request.params.id, postId: request.params.postId }
+})`} />
+
+  <h2>{c.handlersH2}</h2>
+  <CodeBlock code={`app.get('/admin',
+  requireAuth,
+  requireRole('admin'),
+  ({ request }) => ({ user: request.locals.user })
+)`} />
+  <p set:html={c.handlersP} />
+
+  <h2 set:html={c.routeH2} />
+  <CodeBlock code={`app.route('/users')
+  .get(listUsers)
+  .post(createUser)
+  .put(replaceUser)
+  .delete(removeUser)`} />
+
+  <h2 set:html={c.mountH2} />
+  <p set:html={c.mountP} />
+  <CodeBlock code={`const api = hyperin()
+api.use(json())
+api.get('/status', () => ({ ok: true }))
+
+const app = hyperin()
+app.mount('/api', api)   // GET /api/status`} />
+
+  <h2 set:html={c.scopedH2} />
+  <p set:html={c.scopedP} />
+  <CodeBlock code={`app.use('/api', ({ request, next }) => {
+  request.locals.apiVersion = 'v1'
+  return next()
+})`} />
+
+  <h2>{c.errorsH2}</h2>
+  <table>
+    <thead><tr><th>{c.thCase}</th><th>{c.thResp}</th></tr></thead>
+    <tbody>
+      {c.errorRows.map(([k, v]) => (
+        <tr><td>{k}</td><td set:html={v} /></tr>
+      ))}
+    </tbody>
+  </table>
+
+  <Callout kind="info" title={c.calloutTitle}>
+    {c.calloutBody}
+  </Callout>
+</DocsLayout>

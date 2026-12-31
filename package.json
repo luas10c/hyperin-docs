@@ -1,0 +1,50 @@
+{
+  "name": "luas10c.github.io",
+  "description": "Site de documentação do Hyperin — microframework rápido para Node.js (TypeScript/JavaScript)",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "lint": "eslint --cache --concurrency=auto",
+    "test": "vitest run --passWithNoTests",
+    "test:ci": "vitest run --passWithNoTests",
+    "test:watch": "vitest --passWithNoTests",
+    "test:coverage": "vitest run --passWithNoTests --coverage",
+    "prepare": "husky"
+  },
+  "dependencies": {
+    "@tanstack/highlight": "^1.2.17",
+    "astro": "^7.5.5",
+    "clsx": "^2.1.1",
+    "motion": "^15.0.4",
+    "overlayscrollbars": "^2.17.1",
+    "tailwind-merge": "^3.7.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@eslint/js": "^10.0.1",
+    "@stylistic/eslint-plugin": "^6.1.2",
+    "@tailwindcss/vite": "^4.3.5",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@vitest/coverage-v8": "^5.1.2",
+    "@vitest/eslint-plugin": "^1.6.30",
+    "eslint": "^10.17.0",
+    "eslint-plugin-astro": "^3.2.3",
+    "eslint-plugin-tailwindcss": "^4.4.0",
+    "globals": "^17.15.1",
+    "happy-dom": "^21.0.4",
+    "husky": "^9.1.7",
+    "neostaged": "^0.5.2",
+    "tailwindcss": "^4.3.5",
+    "typescript-eslint": "^8.79.0",
+    "vitest": "^5.1.2"
+  },
+  "license": "UNLICENSED"
+}

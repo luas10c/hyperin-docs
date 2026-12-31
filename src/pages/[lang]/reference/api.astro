@@ -1,0 +1,88 @@
+---
+import DocsLayout from '#/layouts/docs.astro'
+import CodeBlock from '#/components/code-block.astro'
+import { apiReferenceCopy } from '#/data/doc-i18n/api-reference'
+import { getLocaleFromPath, localePath } from '#/utils/i18n'
+export { localeStaticPaths as getStaticPaths } from '#/utils/i18n'
+
+const lang = getLocaleFromPath(Astro.url.pathname)
+const c = apiReferenceCopy[lang]
+---
+
+<DocsLayout title={c.title} description={c.description}>
+  <h1>{c.h1}</h1>
+  <p set:html={c.intro} />
+
+  <h2 set:html={c.appH2} />
+  <table>
+    <thead><tr><th>{c.thMethod}</th><th>{c.thDesc}</th></tr></thead>
+    <tbody>
+      {c.appRows.map(([a, d]) => (<tr><td set:html={a} /><td set:html={d} /></tr>))}
+    </tbody>
+  </table>
+
+  <h2>Settings</h2>
+  <table>
+    <thead><tr><th>{c.thMethod}</th><th>{c.thDesc}</th></tr></thead>
+    <tbody>
+      {c.settingsRows.map(([a, d]) => (<tr><td set:html={a} /><td set:html={d} /></tr>))}
+    </tbody>
+  </table>
+
+  <h2>{c.lifeH2}</h2>
+  <table>
+    <thead><tr><th>{c.thMethod}</th><th>{c.thDesc}</th></tr></thead>
+    <tbody>
+      {c.lifeRows.map(([a, d]) => (<tr><td set:html={a} /><td set:html={d} /></tr>))}
+    </tbody>
+  </table>
+  <p set:html={c.lifeNote} />
+
+  <h2 set:html={c.wsH2} />
+  <table>
+    <thead><tr><th>{c.thMethod}</th><th>{c.thDesc}</th></tr></thead>
+    <tbody>
+      {c.wsRows.map(([a, d]) => (<tr><td set:html={a} /><td set:html={d} /></tr>))}
+    </tbody>
+  </table>
+  <p>{c.wsLinkPrefix}<a href={localePath('/guide/websockets', lang)}>{c.wsLink}</a>.</p>
+
+  <h2>{c.ctxH2}</h2>
+  <CodeBlock code={`type HandlerContext = {
+  request: Request
+  response: Response
+  next: (error?: Error) => Promise<void>
+  io?: WebSocketsApp
+}
+
+type ErrorContext = HandlerContext & { error: Error }`} />
+  <p set:html={c.ctxNote} />
+
+  <h2>Request</h2>
+  <p><code>params</code> · <code>query</code> · <code>body</code> · <code>files</code> · <code>cookies</code> · <code>signedCookies</code> · <code>locals</code> · <code>path</code> · <code>parsedUrl</code> · <code>ipAddress</code> · <code>abortSignal</code> · <code>get(header)</code> · <code>is(type)</code> · <code>abort(reason?)</code>. {c.reqNotePrefix}<a href={localePath('/guide/request-response', lang)}>{c.reqLink}</a>.</p>
+
+  <h2>Response</h2>
+  <p><code>json(obj)</code> · <code>text(str)</code> · <code>html(str)</code> · <code>send(body?)</code> · <code>status(code)</code> · <code>header(k, v)</code> · <code>type(ct)</code> · <code>cookie(...)</code> · <code>clearCookie(...)</code> · <code>redirect(url, 302)</code> · <code>sent</code> · <code>contentLength</code>.</p>
+
+  <h2>{c.subpathsH2}</h2>
+  <table>
+    <thead><tr><th>{c.thSubpath}</th><th>{c.thExports}</th></tr></thead>
+    <tbody>
+      <tr><td><code>hyperin</code></td><td><code>hyperin</code>, <code>Application</code>, <code>HttpMethod</code>, <code>ShutdownOptions</code>, <code>TrustProxyConfig</code></td></tr>
+      <tr><td><code>hyperin/middleware</code></td><td><code>json</code>, <code>urlencoded</code>, <code>cors</code>, <code>security</code>, <code>compress</code>, <code>cookies</code>, <code>multipart</code>, <code>serveStatic</code>, <code>throttler</code>, <code>timeout</code></td></tr>
+      <tr><td><code>hyperin/logger</code></td><td><code>createLogger</code>, <code>logger</code>, <code>LoggerOptions</code>, <code>LoggerEvent</code>, <code>LoggerTransport</code></td></tr>
+      <tr><td><code>hyperin/openapi</code></td><td><code>openapi(app, options)</code>, <code>OpenAPIDocument</code>, <code>OpenAPIResponses</code></td></tr>
+      <tr><td><code>hyperin/scalar</code></td><td><code>scalar(app, options?)</code></td></tr>
+      <tr><td><code>hyperin/websockets</code></td><td><code>websockets(app, options?)</code>, <code>WebSocket</code>, <code>encodeFrame</code>, <code>OP_*</code>, <code>WS_*</code></td></tr>
+      <tr><td><code>hyperin/types</code></td><td><code>Handler</code>, <code>Middleware</code>, <code>ErrorHandler</code>, <code>RouteSchemaOptions</code>, <code>RouteParams</code></td></tr>
+    </tbody>
+  </table>
+
+  <h2>{c.errorsH2}</h2>
+  <table>
+    <thead><tr><th>{c.thCase}</th><th>{c.thResp}</th></tr></thead>
+    <tbody>
+      {c.errorRows.map(([a, d]) => (<tr><td set:html={a} /><td set:html={d} /></tr>))}
+    </tbody>
+  </table>
+</DocsLayout>

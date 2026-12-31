@@ -1,0 +1,42 @@
+---
+import Button from '#/components/button.astro'
+import CoffeeIcon from '#/assets/coffee.svg'
+import { cn } from '#/utils/cn'
+import { getLocaleFromPath, t } from '#/utils/i18n'
+
+const { class: className } = Astro.props as { class?: string }
+const lang = getLocaleFromPath(Astro.url.pathname)
+---
+
+<section
+  class={cn(
+    'rounded-2xl border border-border-2 bg-stack-chip-bg p-6 sm:p-8',
+    className
+  )}>
+  <div class="flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-center">
+    <div class="max-w-150">
+      <div class="inline-flex items-center gap-2 text-accent">
+        <CoffeeIcon class="size-5 shrink-0" />
+        <h2 class="text-lg font-semibold tracking-tight text-page-fg">
+          {t('support.title', lang)}
+        </h2>
+      </div>
+      <p class="mt-2 text-sm leading-[1.7] text-muted-3">
+        {t('support.description', lang)}
+      </p>
+    </div>
+
+    <Button
+      asChild
+      variant="primary"
+      class="shrink-0 px-5 py-2.5 text-[13px] font-semibold">
+      <a
+        href="https://buymeacoffee.com/luas10c"
+        target="_blank"
+        rel="noreferrer">
+        <CoffeeIcon class="size-4 shrink-0" />
+        <span>{t('support.cta', lang)}</span>
+      </a>
+    </Button>
+  </div>
+</section>

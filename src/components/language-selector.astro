@@ -1,0 +1,50 @@
+---
+import Select from '#/components/select.astro'
+import GlobeIcon from '#/assets/globe.svg'
+import { getLocaleFromPath, locales } from '#/utils/i18n'
+
+const current = getLocaleFromPath(Astro.url.pathname)
+const options = locales.map((locale) => ({
+  value: locale.code,
+  label: locale.label,
+  hint: locale.code
+}))
+---
+
+<div data-locale-root>
+  <Select
+    options={options}
+    value={current}
+    ariaLabel="Selecionar idioma / Select language"
+    align="end">
+    <span slot="trigger-prefix" class="inline-flex"><GlobeIcon class="size-4" /></span>
+  </Select>
+</div>
+
+<script>
+  import { applyLocale, getLocaleFromPath, storeLocale, switchLocaleInPath } from '#/utils/i18n'
+  import type { LocaleCode } from '#/utils/i18n'
+
+  const initial = getLocaleFromPath(window.location.pathname)
+
+  for (const root of document.querySelectorAll('[data-locale-root]')) {
+    if (!(root instanceof HTMLElement)) continue
+
+    const selectRoot = root.querySelector('[data-select-root]')
+    selectRoot?.dispatchEvent(
+      new CustomEvent('select:set', { bubbles: true, detail: { value: initial } })
+    )
+
+    root.addEventListener('select:change', (event) => {
+      const value = (event as CustomEvent<{ value: LocaleCode }>).detail?.value
+      if (!value) return
+      storeLocale(value)
+      const target = `${switchLocaleInPath(window.location.pathname, value)}${window.location.search}${window.location.hash}`
+      if (target !== `${window.location.pathname}${window.location.search}${window.location.hash}`) {
+        window.location.href = target
+      }
+    })
+  }
+
+  applyLocale(initial)
+</script>

@@ -1,0 +1,126 @@
+{
+  "meta": {
+    "title": "Hyperin — Быстрый микрофреймворк для Node.js",
+    "description": "Быстрый минималистичный веб-микрофреймворк для Node.js с маршрутизацией radix-tree, сквозным TypeScript, валидацией Standard Schema, OpenAPI + Scalar и WebSockets.",
+    "ogImageAlt": "Hyperin — быстрый микрофреймворк для Node.js"
+  },
+  "aria": {
+    "home": "Hyperin — главная",
+    "mainNav": "Основная навигация",
+    "docsNav": "Документация",
+    "pagination": "Предыдущий и следующий"
+  },
+  "nav": {
+    "guide": "Руководство",
+    "reference": "Справочник API",
+    "start": "Начать"
+  },
+  "hero": {
+    "titleLine1": "Самый",
+    "titlePrefix": "",
+    "titleHighlight": "быстрый",
+    "titleLine3": "микрофреймворк для Node.js.",
+    "subtitle": "Знакомый стиль Express, минимальное ядро и фокус на производительности — от маршрутизации radix-tree до fast-path для обработчиков.",
+    "ctaDocs": "Читать документацию",
+    "ctaGithub": "Смотреть на GitHub ↗"
+  },
+  "sections": {
+    "featuresTitle": "Всё, что вы ожидаете. Почти ничего лишнего.",
+    "docsTitle": "Документация",
+    "docsStart": "Начните с руководства →"
+  },
+  "features": {
+    "radix": {
+      "title": "Маршрутизация radix-tree",
+      "text": "Дерево radix с fast-path для одиночных обработчиков: минимальная диспетчеризация на запрос без лишних слоёв."
+    },
+    "typescript": {
+      "title": "Настоящий TypeScript",
+      "text": "Параметры маршрута, query, body и файлы выводятся из типов — цепочка обработчиков уточняет запрос на каждом шаге."
+    },
+    "validation": {
+      "title": "Валидация Standard Schema",
+      "text": "Zod, Valibot, Yup, ArkType, Joi, Effect Schema… любая библиотека Standard Schema прямо в опциях маршрута."
+    },
+    "middleware": {
+      "title": "Встроенные middleware",
+      "text": "JSON, urlencoded, CORS, безопасность (CSP/HSTS), сжатие, подписанные cookies, multipart, статика, throttler и timeout."
+    },
+    "openapi": {
+      "title": "OpenAPI + Scalar",
+      "text": "Генерируйте документ OpenAPI из маршрутов и открывайте интерактивный Scalar UI по адресу /docs одним импортом."
+    },
+    "websockets": {
+      "title": "WebSockets, логгер и graceful shutdown",
+      "text": "Хаб WebSockets с broadcast, структурированный логгер с асинхронными транспортами и корректное завершение по SIGTERM/SIGINT."
+    }
+  },
+  "search": {
+    "placeholder": "Поиск по документации…  ( / )",
+    "aria": "Поиск по документации",
+    "empty": "Ничего не найдено.",
+    "navigate": "Навигация",
+    "select": "Открыть",
+    "close": "Закрыть"
+  },
+  "groups": {
+    "guide": "Руководство",
+    "resources": "Встроенные возможности",
+    "production": "Продакшен и справочник"
+  },
+  "docs": {
+    "comecando": "Начало работы",
+    "rotas": "Маршруты и маршрутизация",
+    "middleware": "Middleware",
+    "requestResponse": "Request и Response",
+    "validacao": "Валидация",
+    "middlewares": "Встроенные middleware",
+    "openapi": "OpenAPI и Scalar",
+    "websockets": "WebSockets",
+    "logger": "Логгер",
+    "producao": "Продакшен",
+    "api": "Справочник API"
+  },
+  "docDescriptions": {
+    "comecando": "Установка, Hello World и первый сервер",
+    "rotas": "Radix-tree, параметры, route(), mount() и HTTP-методы",
+    "middleware": "Пайплайн, next(), область действия по пути и обработка ошибок",
+    "requestResponse": "params, query, body, cookies, json(), status() и другое",
+    "validacao": "Схемы маршрутов и Standard Schema (Zod, Valibot, Yup…)",
+    "middlewares": "JSON, CORS, безопасность, сжатие, multipart, статика, throttler и timeout",
+    "openapi": "Документ OpenAPI из маршрутов и Scalar UI на /docs",
+    "websockets": "Маршруты ws(), broadcast() и адресная отправка",
+    "logger": "Структурированные логи, уровни, метаданные и асинхронные транспорты",
+    "producao": "trust proxy, корректное завершение и лучшие практики",
+    "api": "Все методы app, request, response и подпути пакета"
+  },
+  "footer": {
+    "madeFor": "Создано для Node.js",
+    "support": "Поддержать проект"
+  },
+  "support": {
+    "title": "Поддержать Hyperin",
+    "description": "Hyperin поддерживается одним разработчиком в свободное время. Если проект оказался полезным, угостите его кофе, чтобы поддержать развитие и документацию.",
+    "cta": "Buy Me a Coffee"
+  },
+  "theme": {
+    "light": "Светлая тема",
+    "dark": "Тёмная тема",
+    "system": "Системная тема"
+  },
+  "code": {
+    "copy": "Копировать",
+    "copied": "Скопировано!"
+  },
+  "notFound": {
+    "metaTitle": "404 — Страница не найдена",
+    "title": "Такого маршрута не существует.",
+    "description": "Как хороший ответ 404 от Hyperin — но здесь вы можете вернуться к документации.",
+    "home": "Главная",
+    "guide": "Перейти к руководству"
+  },
+  "pagination": {
+    "prev": "← Предыдущий",
+    "next": "Следующий →"
+  }
+}

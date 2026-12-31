@@ -1,0 +1,126 @@
+{
+  "meta": {
+    "title": "Hyperin — Node.js 向け高速マイクロフレームワーク",
+    "description": "radix-tree ルーティング、エンドツーエンドの TypeScript、Standard Schema バリデーション、OpenAPI + Scalar、WebSockets を備えた Node.js 向けの高速でミニマルな Web マイクロフレームワーク。",
+    "ogImageAlt": "Hyperin — Node.js 向け高速マイクロフレームワーク"
+  },
+  "aria": {
+    "home": "Hyperin — ホーム",
+    "mainNav": "メインナビゲーション",
+    "docsNav": "ドキュメント",
+    "pagination": "前と次"
+  },
+  "nav": {
+    "guide": "ガイド",
+    "reference": "APIリファレンス",
+    "start": "始める"
+  },
+  "hero": {
+    "titleLine1": "Node.js で",
+    "titlePrefix": "最も",
+    "titleHighlight": "高速",
+    "titleLine3": "なマイクロフレームワーク。",
+    "subtitle": "Express に近い馴染みのある使い心地、最小限のコア、そしてパフォーマンス重視 — radix-tree ルーティングからハンドラーの fast-path まで。",
+    "ctaDocs": "ドキュメントを読む",
+    "ctaGithub": "GitHubで見る ↗"
+  },
+  "sections": {
+    "featuresTitle": "期待するものはすべて。必要のないものはほぼなし。",
+    "docsTitle": "ドキュメント",
+    "docsStart": "ガイドから始める →"
+  },
+  "features": {
+    "radix": {
+      "title": "radix-tree ルーティング",
+      "text": "単一ハンドラー向けの fast-path を備えた radix 木。不要なレイヤーを排除し、リクエストごとのディスパッチを最小限に抑えます。"
+    },
+    "typescript": {
+      "title": "本格的な TypeScript",
+      "text": "ルートパラメーター、query、body、ファイルを型から推論。チェーンしたハンドラーがステップごとに request を絞り込みます。"
+    },
+    "validation": {
+      "title": "Standard Schema バリデーション",
+      "text": "Zod、Valibot、Yup、ArkType、Joi、Effect Schema… あらゆる Standard Schema ライブラリをルートオプションで直接利用できます。"
+    },
+    "middleware": {
+      "title": "組み込みミドルウェア",
+      "text": "JSON、urlencoded、CORS、セキュリティ（CSP/HSTS）、圧縮、署名付きクッキー、multipart、静的ファイル、スロットラー、タイムアウト。"
+    },
+    "openapi": {
+      "title": "OpenAPI + Scalar",
+      "text": "ルートから OpenAPI ドキュメントを生成し、1 つのインポートで /docs にインタラクティブな Scalar UI を公開します。"
+    },
+    "websockets": {
+      "title": "WebSockets・ロガー・グレースフルシャットダウン",
+      "text": "ブロードキャスト対応 WebSocket ハブ、非同期トランスポート付き構造化ロガー、SIGTERM/SIGINT でのグレースフルシャットダウン。"
+    }
+  },
+  "search": {
+    "placeholder": "ドキュメントを検索…  ( / )",
+    "aria": "ドキュメントを検索",
+    "empty": "見つかりませんでした。",
+    "navigate": "移動",
+    "select": "開く",
+    "close": "閉じる"
+  },
+  "groups": {
+    "guide": "ガイド",
+    "resources": "組み込みリソース",
+    "production": "本番運用とリファレンス"
+  },
+  "docs": {
+    "comecando": "はじめに",
+    "rotas": "ルートとルーティング",
+    "middleware": "ミドルウェア",
+    "requestResponse": "Request と Response",
+    "validacao": "バリデーション",
+    "middlewares": "組み込みミドルウェア",
+    "openapi": "OpenAPI と Scalar",
+    "websockets": "WebSockets",
+    "logger": "ロガー",
+    "producao": "本番運用",
+    "api": "APIリファレンス"
+  },
+  "docDescriptions": {
+    "comecando": "インストール、Hello World、最初のサーバー",
+    "rotas": "radix-tree、パラメーター、route()、mount()、HTTP メソッド",
+    "middleware": "パイプライン、next()、パス単位のスコープ、エラー処理",
+    "requestResponse": "params、query、body、cookies、json()、status() など",
+    "validacao": "ルートスキーマと Standard Schema（Zod、Valibot、Yup…）",
+    "middlewares": "JSON、CORS、セキュリティ、圧縮、multipart、静的ファイル、スロットラー、タイムアウト",
+    "openapi": "ルートから生成される OpenAPI ドキュメントと /docs の Scalar UI",
+    "websockets": "ws() ルート、broadcast()、ターゲット送信",
+    "logger": "構造化ログ、レベル、メタデータ、非同期トランスポート",
+    "producao": "trust proxy、グレースフルシャットダウン、ベストプラクティス",
+    "api": "app、request、response の全メソッドとパッケージのサブパス"
+  },
+  "footer": {
+    "madeFor": "Node.js のために設計",
+    "support": "プロジェクトを支援"
+  },
+  "support": {
+    "title": "Hyperin を支援する",
+    "description": "Hyperin は一人の開発者が空き時間に個人で保守しています。役に立ったら、開発とドキュメント継続のためにコーヒーを一杯おごっていただけると嬉しいです。",
+    "cta": "Buy Me a Coffee"
+  },
+  "theme": {
+    "light": "ライトテーマ",
+    "dark": "ダークテーマ",
+    "system": "システムテーマ"
+  },
+  "code": {
+    "copy": "コピー",
+    "copied": "コピーしました！"
+  },
+  "notFound": {
+    "metaTitle": "404 — ページが見つかりません",
+    "title": "このルートは存在しません。",
+    "description": "Hyperin の正しい 404 レスポンスのように — ここからドキュメントに戻ることができます。",
+    "home": "ホーム",
+    "guide": "ガイドへ進む"
+  },
+  "pagination": {
+    "prev": "← 前へ",
+    "next": "次へ →"
+  }
+}

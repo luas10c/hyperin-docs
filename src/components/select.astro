@@ -1,0 +1,178 @@
+---
+/**
+ * Select customizado sobre o Popover (animado, em portal):
+ * trigger via slot "trigger-prefix" (ex.: ícone) + rótulo da opção
+ * selecionada; lista rolável (Scrollable) com as opções.
+ *
+ * Uso:
+ *   <Select
+ *     options={[{ value: 'pt', label: 'Português' }]}
+ *     value="pt"
+ *     ariaLabel="Idioma">
+ *     <GlobeIcon slot="trigger-prefix" />
+ *   </Select>
+ *
+ * Eventos: dispara `select:change` (bubbles) no elemento raiz com
+ * detail { value } ao escolher uma opção; `select:set` (detail
+ * { value }) atualiza a seleção programaticamente sem emitir change.
+ */
+import Popover from '#/components/popover.astro'
+import Scrollable from '#/components/scrollable.astro'
+import { cn } from '#/utils/cn'
+
+export interface SelectOption {
+  value: string
+  label: string
+  hint?: string
+}
+
+const {
+  options,
+  value: initialValue,
+  placeholder,
+  ariaLabel,
+  triggerClass,
+  contentClass,
+  align = 'end'
+} = Astro.props as {
+  options: readonly SelectOption[]
+  value?: string
+  placeholder?: string
+  ariaLabel?: string
+  triggerClass?: string
+  contentClass?: string
+  align?: 'start' | 'center' | 'end'
+}
+
+const uid = Math.random().toString(36).slice(2, 10)
+const selected = options.find((option) => option.value === initialValue)
+const selectedLabel = selected?.label ?? placeholder ?? initialValue ?? ''
+---
+
+<div id={`select-${uid}`} data-select-root data-select-value={initialValue ?? ''}>
+  <Popover
+    align={align}
+    asChild
+    ariaLabel={ariaLabel}
+    class={cn('min-w-44 overflow-hidden p-0', contentClass)}>
+    <button
+      slot="trigger"
+      type="button"
+      data-select-toggle
+      aria-label={ariaLabel}
+      class={cn(
+        'flex items-center gap-1.5 rounded-full border border-border-2 bg-stack-chip-bg px-3 py-1.5 text-xs font-medium text-muted-3 transition hover:border-accent hover:text-page-fg',
+        triggerClass
+      )}>
+      <slot name="trigger-prefix" />
+      <span data-select-label>{selectedLabel}</span>
+      <svg
+        class="size-3.5"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+    </button>
+
+    <div data-select-panel data-select-root-id={uid}>
+      <Scrollable class="h-auto max-h-80">
+        <ul role="listbox" aria-label={ariaLabel} class="py-1">
+          {
+            options.map((option) => (
+              <li>
+                <button
+                  type="button"
+                  role="option"
+                  data-select-option
+                  data-popover-close
+                  data-value={option.value}
+                  data-label={option.label}
+                  aria-selected={option.value === initialValue}
+                  class:list={[
+                    'flex w-full items-center justify-between px-3.5 py-2 text-left text-[13px] text-muted-3 transition hover:bg-stack-chip-bg-hover hover:text-page-fg',
+                    option.value === initialValue && 'text-accent'
+                  ]}>
+                  <span>{option.label}</span>
+                  {option.hint && (
+                    <span class="font-mono text-[10px] tracking-wide text-muted-5 uppercase">
+                      {option.hint}
+                    </span>
+                  )}
+                </button>
+              </li>
+            ))
+          }
+        </ul>
+      </Scrollable>
+    </div>
+  </Popover>
+</div>
+
+<script>
+  type SetSelectValue = (value: string, emit: boolean) => void
+
+  const setters = new WeakMap<HTMLElement, SetSelectValue>()
+
+  for (const root of document.querySelectorAll('[data-select-root]')) {
+    if (!(root instanceof HTMLElement)) continue
+    if (root.dataset.selectReady === 'true') continue
+
+    const labelEl = root.querySelector('[data-select-label]')
+    const panel = document.querySelector(
+      `[data-select-panel][data-select-root-id="${root.id.replace('select-', '')}"]`
+    )
+
+    const setValue: SetSelectValue = (value, emit) => {
+      root.dataset.selectValue = value
+
+      let label = value
+      for (const option of panel?.querySelectorAll('[data-select-option]') ?? []) {
+        if (!(option instanceof HTMLElement)) continue
+        const active = option.dataset.value === value
+        if (active) label = option.dataset.label ?? value
+        option.setAttribute('aria-selected', String(active))
+        option.classList.toggle('text-accent', active)
+        option.classList.toggle('text-muted-3', !active)
+      }
+
+      if (labelEl) labelEl.textContent = label
+
+      if (emit) {
+        root.dispatchEvent(
+          new CustomEvent('select:change', { bubbles: true, detail: { value } })
+        )
+      }
+    }
+
+    setters.set(root, setValue)
+
+    // Seleção programática (ex.: idioma salvo) sem emitir change.
+    root.addEventListener('select:set', (event) => {
+      const value = (event as CustomEvent<{ value: string }>).detail?.value
+      if (value) setValue(value, false)
+    })
+
+    root.dataset.selectReady = 'true'
+  }
+
+  // Delegação global (registrada uma única vez): o painel do Popover
+  // vive em portal no <body>, então os cliques nas opções são
+  // resolvidos fora da raiz, via data-select-root-id.
+  document.addEventListener('click', (event) => {
+    const option = (event.target as HTMLElement).closest('[data-select-option]')
+    if (!(option instanceof HTMLElement)) return
+
+    const panel = option.closest('[data-select-panel]')
+    const rootId = panel?.getAttribute('data-select-root-id')
+    const root = rootId ? document.getElementById(`select-${rootId}`) : null
+    if (!root) return
+
+    const value = option.dataset.value
+    if (!value) return
+
+    setters.get(root)?.(value, true)
+  })
+</script>
